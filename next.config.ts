@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
         return [
             // Signing out is a POST action, so another site can no longer trigger it with a link.
             { source: "/logout", destination: "/guestbook", permanent: false },
+            { source: "/thoughts/:slug*", destination: "/blog", permanent: true },
         ];
     },
     images: {

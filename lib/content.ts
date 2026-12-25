@@ -15,11 +15,6 @@ const pageSchema = z.object({
     description: z.string().trim().optional(),
 });
 
-const thoughtSchema = z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-});
-
 const postSchema = z.object({
     title: z.string(),
     description: z.string().trim().optional(),
@@ -40,7 +35,6 @@ type Entry<T> = T & {
 
 export type Page = Entry<z.infer<typeof pageSchema>>;
 export type Post = Entry<z.infer<typeof postSchema>>;
-export type Thought = Entry<z.infer<typeof thoughtSchema>>;
 
 function readCollection<T extends object>(directory: string, schema: z.ZodType<T>): Entry<T>[] {
     const root = path.join(CONTENT_DIR, directory);
@@ -73,8 +67,6 @@ function readCollection<T extends object>(directory: string, schema: z.ZodType<T
 const byNewest = (a: { date: Date }, b: { date: Date }) => b.date.getTime() - a.date.getTime();
 
 export const getPages = cache(() => readCollection("pages", pageSchema));
-
-export const getThoughts = cache(() => readCollection("thoughts", thoughtSchema).sort(byNewest));
 
 /** Every published post, newest first. Drafts are only visible in development. */
 export const getPosts = cache(() =>
