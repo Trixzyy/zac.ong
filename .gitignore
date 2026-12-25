@@ -39,6 +39,7 @@ features
 
 # database
 *.db
+*.db-*
 local.db
 backups/
 
