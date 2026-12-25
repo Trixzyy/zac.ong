@@ -4,18 +4,11 @@ import { cookies } from "next/headers";
 import { auth, lucia } from "../auth";
 import { redirect } from "next/navigation";
 
-interface ActionResult {
-    error: string | null;
-}
-
-export async function logout(): Promise<ActionResult> {
-    "use server";
+export async function logout(): Promise<void> {
     const { session } = await auth();
 
     if (!session) {
-        return {
-            error: "Unauthorized",
-        };
+        redirect("/guestbook");
     }
 
     await lucia.invalidateSession(session.id);
@@ -23,5 +16,5 @@ export async function logout(): Promise<ActionResult> {
     const sessionCookie = lucia.createBlankSessionCookie();
     const cookieStore = await cookies();
     cookieStore.set(sessionCookie.name, sessionCookie.value, sessionCookie.attributes);
-    return redirect("/");
+    redirect("/");
 }

@@ -1,6 +1,5 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import type { TopArtist } from '@/lib/music-types';
@@ -31,50 +30,11 @@ export default function TopArtistsSection({
   period,
   isLoading,
 }: TopArtistsSectionProps) {
-  const lastMetricRef = useRef<HTMLDivElement | null>(null);
-
   const displayed = artists.slice(0, TOP_ARTISTS_LIMIT);
   const maxScrobbles = Math.max(
     ...displayed.map((a) => parseInt(String(a.playcount || '0'), 10)),
     1
   );
-
-  useEffect(() => {
-    if (!lastMetricRef.current) return;
-
-    const footer = document.querySelector('footer');
-    const metricRect = lastMetricRef.current.getBoundingClientRect();
-    const footerRect = footer
-      ? (footer as HTMLElement).getBoundingClientRect()
-      : null;
-
-    // #region agent log
-    fetch(
-      'http://127.0.0.1:7264/ingest/2d448f8a-8ef5-4e9a-be0a-ca2fc2a59af6',
-      {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-Debug-Session-Id': '006d64',
-        },
-        body: JSON.stringify({
-          sessionId: '006d64',
-          runId: 'top-artists-footer-overlap',
-          hypothesisId: 'H2',
-          location: 'components/music/TopArtistsSection.tsx:60',
-          message: 'Top artists metric vs footer layout',
-          data: {
-            period,
-            metricRect,
-            footerRect,
-            viewportHeight: window.innerHeight,
-          },
-          timestamp: Date.now(),
-        }),
-      }
-    ).catch(() => {});
-    // #endregion
-  }, [artists, period]);
 
   return (
     <motion.section
@@ -123,32 +83,6 @@ export default function TopArtistsSection({
             );
             const playcountLabel = playcount.toLocaleString();
 
-            // #region agent log
-            fetch('http://127.0.0.1:7264/ingest/2d448f8a-8ef5-4e9a-be0a-ca2fc2a59af6', {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'X-Debug-Session-Id': '006d64',
-              },
-              body: JSON.stringify({
-                sessionId: '006d64',
-                runId: 'top-artists-metric-pre-fix',
-                hypothesisId: 'H1',
-                location: 'components/music/TopArtistsSection.tsx:79',
-                message: 'Top artist metric layout values',
-                data: {
-                  index,
-                  name: artist.name,
-                  playcount,
-                  playcountLabel,
-                  pct,
-                  period,
-                },
-                timestamp: Date.now(),
-              }),
-            }).catch(() => {});
-            // #endregion
-
             return (
               <motion.li
                 key={`${artist.name}-${index}`}
@@ -176,7 +110,6 @@ export default function TopArtistsSection({
                 {/* Metric area: bar originates right, extends left; proportional to max in dataset */}
                 <div
                   className="relative flex-shrink-0 w-[7rem] flex items-center justify-end py-1 overflow-hidden"
-                  ref={index === displayed.length - 1 ? lastMetricRef : null}
                 >
                   <div
                     className="absolute inset-y-0 right-0 min-w-0 rounded-l-sm bg-pink-200/55 dark:bg-pink-900/30 transition-[width] duration-500 ease-out"
