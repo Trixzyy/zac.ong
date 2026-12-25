@@ -1,6 +1,7 @@
 export const site = {
     name: "zac.ong",
-    url: "https://zac.ong",
+    // The bare domain redirects to www, so links that skip the redirect must include it.
+    url: "https://www.zac.ong",
     author: "Zac",
     description: "Zac is a Computer Science student building APIs and scalable web systems.",
     email: "info@zac.ong",

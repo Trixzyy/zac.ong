@@ -13,7 +13,7 @@ describe("Discord notification", () => {
         expect(payload.allowed_mentions).toEqual({ parse: [] });
         expect(JSON.stringify(payload)).not.toMatch(/@everyone|@here|<@123>/);
         expect(payload.embeds[0]).toMatchObject({
-            url: "https://zac.ong/guestbook",
+            url: "https://www.zac.ong/guestbook",
             timestamp: "2023-11-14T22:13:20.000Z",
         });
     });
