@@ -1,6 +1,6 @@
 import { createClient, type Client } from "@libsql/client";
-import fs from "fs";
-import path from "path";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 
 type ColumnInfo = {
     name: string;
@@ -18,7 +18,6 @@ export function createMigrationClient() {
     return createClient({
         url: dbUrl,
         authToken: dbToken,
-        fetch: globalThis.fetch,
     });
 }
 
@@ -57,28 +56,7 @@ async function cleanupStagingTable(db: Client) {
 }
 
 export async function applyBaseSchema(db: Client) {
-    const migrationsPath = path.join(process.cwd(), "lib", "migrations.sql");
-    if (!fs.existsSync(migrationsPath)) {
-        throw new Error("lib/migrations.sql not found.");
-    }
-
-    const migrations = fs.readFileSync(migrationsPath, "utf8");
-    const statements = migrations
-        .split(";")
-        .map((statement) => statement.trim())
-        .filter((statement) => statement.length > 0 && !statement.startsWith("--"));
-
-    console.log("Applying base schema from lib/migrations.sql...");
-
-    for (const statement of statements) {
-        await db.execute(`${statement};`);
-    }
-
-    if (!(await tableExists(db, "user"))) {
-        throw new Error("Base schema migration did not create the user table.");
-    }
-
-    console.log("Base schema applied.");
+    await db.executeMultiple(readFileSync(path.join(process.cwd(), "db", "schema.sql"), "utf8"));
 }
 
 export async function applyDiscordSchema(db: Client) {

@@ -5,9 +5,10 @@ import { Newsreader } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
+import { MotionProvider } from "@/components/motion";
 import { Navbar } from "@/components/navbar";
 import { FooterSignature } from "@/components/FooterSignature";
-import { Toaster } from "sonner";
+import { Toaster } from "@/components/toaster";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const newsreader = Newsreader({
@@ -45,13 +46,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
             className={`${kaisei.variable} ${newsreader.variable} ${newsreaderRegular.variable} ${GeistSans.variable} ${GeistMono.variable}`}
         >
             <body className="antialiased bg-grey-50 dark:bg-grey-950 text-grey-800 dark:text-grey-100">
-                <Toaster richColors />
-
                 <ThemeProvider attribute="class" defaultTheme="dark" enableSystem enableColorScheme={false}>
                     <main className="max-w-[712px] mx-auto md:py-10 px-4 min-h-[calc(100vh-50px)] mb-10 pb-20">
                         <Navbar />
 
-                        {children}
+                        <MotionProvider>{children}</MotionProvider>
                     </main>
 
                     <footer className="fixed bottom-0 w-full bg-white dark:bg-grey-950 z-1000 py-2 border-t border-solid border-grey-100 dark:border-grey-700">
@@ -81,6 +80,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                         </div>
                     </footer>
 
+                    <Toaster />
                     <Analytics />
                     <SpeedInsights />
                 </ThemeProvider>

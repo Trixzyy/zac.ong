@@ -1,4 +1,4 @@
-import { MotionDiv } from "@/components/motion";
+import * as motion from "motion/react-client";
 import { format } from "date-fns";
 import Link from "next/link";
 
@@ -11,7 +11,7 @@ const variant = {
 
 export default function ThoughtsPage() {
     return (
-        <MotionDiv initial="hidden" animate="visible" variants={variant} className="space-y-4">
+        <motion.div initial="hidden" animate="visible" variants={variant} className="space-y-4">
             {getThoughts().map((thought) => (
                 <article key={thought.slug} className="">
                     <Link href={`/thoughts/${thought.slug}`} className="flex gap-8 items-center">
@@ -23,6 +23,6 @@ export default function ThoughtsPage() {
                     </Link>
                 </article>
             ))}
-        </MotionDiv>
+        </motion.div>
     );
 }

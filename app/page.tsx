@@ -1,21 +1,7 @@
 import Link from "next/link";
-import { MotionDiv, MotionHeader } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 import SocialLinks from "@/components/ui/ExternalLink";
 import DiscordProfile from "@/components/ui/DiscordProfile";
-
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.1,
-        },
-    },
-};
-
-const childVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
 
 const socialLinks = [
     { href: "https://github.com/Trixzyy", name: "github", icon: "/socials/github.png" },
@@ -25,12 +11,12 @@ const socialLinks = [
 
 export default function Home() {
     return (
-        <MotionDiv initial="hidden" animate="visible" variants={containerVariants}>
-            <MotionHeader variants={childVariants}>
+        <Stagger>
+            <StaggerItem as="header">
                 <DiscordProfile />
-            </MotionHeader>
+            </StaggerItem>
 
-            <MotionDiv variants={childVariants} className=" dark:text-grey-100 text-grey-800 mt-10 space-y-5">
+            <StaggerItem className=" dark:text-grey-100 text-grey-800 mt-10 space-y-5">
                 <p>I’m a Computer Science student building scalable web systems.</p>
 
                 <p>
@@ -49,8 +35,8 @@ export default function Home() {
                     </Link>{" "}
                     page.
                 </p>
-            </MotionDiv>
-            <MotionDiv variants={childVariants}>
+            </StaggerItem>
+            <StaggerItem>
                 <svg
                     aria-hidden="true"
                     width="80"
@@ -66,7 +52,7 @@ export default function Home() {
                 </svg>
 
                 <SocialLinks links={socialLinks} />
-            </MotionDiv>
-        </MotionDiv>
+            </StaggerItem>
+        </Stagger>
     );
 }

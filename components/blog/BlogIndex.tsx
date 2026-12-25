@@ -1,6 +1,6 @@
 "use client";
 
-import { MotionDiv } from "@/components/motion";
+import * as motion from "motion/react-client";
 import Link from "next/link";
 import React, { useState } from "react";
 import BlogPostItem from "@/components/blog/BlogPostItem";
@@ -31,7 +31,7 @@ export default function BlogIndex({ posts }: { posts: PostSummary[] }) {
     const hoveredPost = hoveredId ? (posts.find((post) => post.slug === hoveredId) ?? null) : null;
 
     return (
-        <MotionDiv initial="hidden" animate="visible" variants={variant} onMouseMove={handleMouseMove}>
+        <motion.div initial="hidden" animate="visible" variants={variant} onMouseMove={handleMouseMove}>
             <div className="max-w-2xl">
                 <h1 className="font-medium text-3xl tracking-tight mb-8">Blog</h1>
 
@@ -53,6 +53,6 @@ export default function BlogIndex({ posts }: { posts: PostSummary[] }) {
             </div>
 
             <BlogThumbnail hoveredPost={hoveredPost} mousePosition={mousePosition} />
-        </MotionDiv>
+        </motion.div>
     );
 }

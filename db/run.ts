@@ -13,7 +13,7 @@ async function main() {
 
     const db = createMigrationClient();
 
-    console.log(`Running migrations against ${dbUrl}...`);
+    console.log(`Running migrations against ${new URL(dbUrl).host || dbUrl}...`);
 
     await runMigrations(db);
 

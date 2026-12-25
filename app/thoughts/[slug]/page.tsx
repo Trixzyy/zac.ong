@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Mdx } from "@/components/mdx/mdx";
-import { MotionDiv } from "@/components/motion";
+import * as motion from "motion/react-client";
 import { getThoughts } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -38,7 +38,7 @@ export default async function ThoughtPage({ params }: PageProps) {
     }
 
     return (
-        <MotionDiv initial="hidden" animate="visible" variants={variant}>
+        <motion.div initial="hidden" animate="visible" variants={variant}>
             <article className="prose dark:prose-invert leading-8">
                 <h1 className="mb-2 font-medium text-2xl">{thought.title}</h1>
 
@@ -59,6 +59,6 @@ export default async function ThoughtPage({ params }: PageProps) {
 
                 <Mdx source={thought.body} />
             </article>
-        </MotionDiv>
+        </motion.div>
     );
 }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { Mdx } from "@/components/mdx/mdx";
-import { MotionDiv } from "@/components/motion";
+import * as motion from "motion/react-client";
 import { getPosts } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -39,7 +39,7 @@ export default async function PostPage({ params }: PageProps) {
 
     return (
         <div>
-            <MotionDiv initial="hidden" animate="visible" variants={variant}>
+            <motion.div initial="hidden" animate="visible" variants={variant}>
                 <article className="py-6 prose dark:prose-invert">
                     <div className="mb-10">
                         <h1 className="mb-2 text-2xl">{post.title}</h1>
@@ -61,7 +61,7 @@ export default async function PostPage({ params }: PageProps) {
                     </div>
                     <Mdx source={post.body} />
                 </article>
-            </MotionDiv>
+            </motion.div>
         </div>
     );
 }
