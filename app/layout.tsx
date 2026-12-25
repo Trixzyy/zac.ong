@@ -54,7 +54,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
                         {children}
                     </main>
 
-                    <footer className="fixed bottom-0 w-full bg-white dark:bg-grey-950 z-[1000] py-2 border-t border-solid border-grey-100 dark:border-grey-700">
+                    <footer className="fixed bottom-0 w-full bg-white dark:bg-grey-950 z-1000 py-2 border-t border-solid border-grey-100 dark:border-grey-700">
                         <div className="mx-auto max-w-[712px] px-4 md:px-0 flex justify-between items-center gap-4">
                             <a
                                 href="https://github.com/Trixzyy/zac.ong"

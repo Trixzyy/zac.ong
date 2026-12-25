@@ -16,7 +16,7 @@ export function Field({ className, ...props }: HeadlessFieldProps) {
                 "[&>[data-slot=description]+[data-slot=control]]:mt-3",
                 "[&>[data-slot=control]+[data-slot=description]]:mt-3",
                 "[&>[data-slot=control]+[data-slot=error]]:mt-3",
-                "[&>[data-slot=label]]:font-medium",
+                "*:data-[slot=label]:font-medium",
             )}
             {...props}
         />
@@ -30,7 +30,7 @@ export function Label({ className, ...props }: { className?: string } & Headless
             data-slot="label"
             className={clsx(
                 className,
-                "select-none text-base/6 text-grey-950 data-[disabled]:opacity-50 sm:text-sm/6 dark:text-white",
+                "select-none text-base/6 text-grey-950 data-disabled:opacity-50 sm:text-sm/6 dark:text-white",
             )}
         />
     );

@@ -45,12 +45,12 @@ export default function TopArtistsSection({ artists, period, isLoading }: TopArt
                             key={i}
                             className="flex items-center gap-4 py-3 border-b border-grey-200 dark:border-grey-800 last:border-b-0"
                         >
-                            <span className="w-6 flex-shrink-0 text-sm text-grey-500 dark:text-grey-400 tabular-nums">
+                            <span className="w-6 shrink-0 text-sm text-grey-500 dark:text-grey-400 tabular-nums">
                                 {i}
                             </span>
-                            <div className="w-10 h-10 rounded-full bg-white/5 dark:bg-grey-900/40 flex-shrink-0" />
-                            <div className="flex-1 h-5 bg-white/5 dark:bg-grey-900/40 rounded w-32 max-w-[180px]" />
-                            <div className="w-14 h-4 bg-white/5 dark:bg-grey-900/40 rounded flex-shrink-0" />
+                            <div className="w-10 h-10 rounded-full bg-white/5 dark:bg-grey-900/40 shrink-0" />
+                            <div className="flex-1 h-5 bg-white/5 dark:bg-grey-900/40 rounded-sm w-32 max-w-[180px]" />
+                            <div className="w-14 h-4 bg-white/5 dark:bg-grey-900/40 rounded-sm shrink-0" />
                         </li>
                     ))}
                 </ul>
@@ -73,7 +73,7 @@ export default function TopArtistsSection({ artists, period, isLoading }: TopArt
                                 className="flex items-center gap-4 py-3 border-b border-grey-200 dark:border-grey-800 last:border-b-0"
                             >
                                 {/* Rank */}
-                                <span className="w-6 flex-shrink-0 text-sm text-grey-500 dark:text-grey-400 tabular-nums">
+                                <span className="w-6 shrink-0 text-sm text-grey-500 dark:text-grey-400 tabular-nums">
                                     {index + 1}
                                 </span>
 
@@ -86,7 +86,7 @@ export default function TopArtistsSection({ artists, period, isLoading }: TopArt
                                 </Link>
 
                                 {/* Metric area: bar originates right, extends left; proportional to max in dataset */}
-                                <div className="relative flex-shrink-0 w-[7rem] flex items-center justify-end py-1 overflow-hidden">
+                                <div className="relative shrink-0 w-28 flex items-center justify-end py-1 overflow-hidden">
                                     <div
                                         className="absolute inset-y-0 right-0 min-w-0 rounded-l-sm bg-pink-200/55 dark:bg-pink-900/30 transition-[width] duration-500 ease-out"
                                         style={{ width: `${pct}%` }}

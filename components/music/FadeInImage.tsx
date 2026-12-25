@@ -27,7 +27,7 @@ export default function FadeInImage({
 
     return (
         <div
-            className={`relative flex-shrink-0 overflow-hidden bg-white/5 dark:bg-grey-900/20 ${aspect === "circle" ? "rounded-full" : ""} ${wrapperClassName}`}
+            className={`relative shrink-0 overflow-hidden bg-white/5 dark:bg-grey-900/20 ${aspect === "circle" ? "rounded-full" : ""} ${wrapperClassName}`}
             style={wrapperStyle}
         >
             {!loaded && <div className="absolute inset-0 bg-white/5 dark:bg-grey-900/20" aria-hidden />}

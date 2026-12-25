@@ -89,12 +89,12 @@ export default function MusicPage() {
                                       animate={musicMotion.rowVariants.visible}
                                       className="flex items-center gap-4 border-b border-grey-200 dark:border-grey-800 pb-4"
                                   >
-                                      <div className="w-16 h-16 rounded flex-shrink-0 bg-white/5 dark:bg-grey-900/40" />
-                                      <div className="flex-grow min-w-0">
-                                          <div className="h-6 w-3/4 bg-white/5 dark:bg-grey-900/40 rounded mb-2" />
-                                          <div className="h-4 w-1/2 bg-white/5 dark:bg-grey-900/40 rounded" />
+                                      <div className="w-16 h-16 rounded-sm shrink-0 bg-white/5 dark:bg-grey-900/40" />
+                                      <div className="grow min-w-0">
+                                          <div className="h-6 w-3/4 bg-white/5 dark:bg-grey-900/40 rounded-sm mb-2" />
+                                          <div className="h-4 w-1/2 bg-white/5 dark:bg-grey-900/40 rounded-sm" />
                                       </div>
-                                      <div className="h-4 w-20 flex-shrink-0 bg-white/5 dark:bg-grey-900/40 rounded" />
+                                      <div className="h-4 w-20 shrink-0 bg-white/5 dark:bg-grey-900/40 rounded-sm" />
                                   </MotionLi>
                               ))
                         : data?.recentTracks.map((track: RecentTrack, index: number) => {
@@ -110,7 +110,7 @@ export default function MusicPage() {
                                   >
                                       <Link
                                           href={track.url}
-                                          className="relative flex-shrink-0 w-16 h-16 overflow-hidden rounded block"
+                                          className="relative shrink-0 w-16 h-16 overflow-hidden rounded-sm block"
                                       >
                                           <motion.div
                                               variants={albumHoverVariants}
@@ -122,12 +122,12 @@ export default function MusicPage() {
                                                   src={img || "/placeholder.svg?height=128&width=128"}
                                                   alt={`${track.name} by ${track.artistName}`}
                                                   size={64}
-                                                  wrapperClassName="w-16 h-16 rounded"
-                                                  className="rounded"
+                                                  wrapperClassName="w-16 h-16 rounded-sm"
+                                                  className="rounded-sm"
                                               />
                                           </motion.div>
                                       </Link>
-                                      <div className="flex-grow min-w-0">
+                                      <div className="grow min-w-0">
                                           <Link href={track.url} className="hover:underline block">
                                               <h3 className="text-lg font-semibold truncate">{track.name}</h3>
                                           </Link>
@@ -135,7 +135,7 @@ export default function MusicPage() {
                                               {track.artistName}
                                           </p>
                                       </div>
-                                      <div className="text-sm text-grey-500 dark:text-grey-400 whitespace-nowrap flex-shrink-0">
+                                      <div className="text-sm text-grey-500 dark:text-grey-400 whitespace-nowrap shrink-0">
                                           {track.nowPlaying
                                               ? "Scrobbling now"
                                               : track.playedAt

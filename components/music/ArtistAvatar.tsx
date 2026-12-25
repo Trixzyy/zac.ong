@@ -20,7 +20,7 @@ export default function ArtistAvatar({ alt }: ArtistAvatarProps) {
 
     return (
         <div
-            className="relative flex-shrink-0 rounded-full overflow-hidden bg-grey-200/80 dark:bg-grey-800/80"
+            className="relative shrink-0 rounded-full overflow-hidden bg-grey-200/80 dark:bg-grey-800/80"
             style={{
                 width: AVATAR_SIZE,
                 height: AVATAR_SIZE,

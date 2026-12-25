@@ -33,9 +33,9 @@ interface ImageGridProps {
 
 const LoadingSkeleton = () => (
     <div className="overflow-hidden rounded-md flex flex-col md:flex-row h-full">
-        <div className="w-full md:w-1/2 flex-shrink-0">
+        <div className="w-full md:w-1/2 shrink-0">
             <div className="relative aspect-square bg-white/5 dark:bg-grey-900/20 border border-grey-200/20 dark:border-grey-800/20">
-                <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70" />
+                <div className="absolute inset-0 bg-linear-to-t from-black to-transparent opacity-70" />
             </div>
         </div>
         <div className="w-full md:w-1/2 grid grid-cols-2">
@@ -44,7 +44,7 @@ const LoadingSkeleton = () => (
                     key={index}
                     className="relative aspect-square bg-white/5 dark:bg-grey-900/20 border border-grey-200/20 dark:border-grey-800/20"
                 >
-                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black to-transparent opacity-70" />
                 </div>
             ))}
         </div>
@@ -54,7 +54,7 @@ const LoadingSkeleton = () => (
 export default function ImageGrid({ albums, isLoading }: ImageGridProps) {
     return (
         <div className="relative w-full">
-            <div className="aspect-[1/2] md:aspect-[2/1]">
+            <div className="aspect-1/2 md:aspect-2/1">
                 <AnimatePresence mode="wait">
                     {isLoading || albums.length === 0 ? (
                         <motion.div
@@ -75,7 +75,7 @@ export default function ImageGrid({ albums, isLoading }: ImageGridProps) {
                             initial="hidden"
                             animate="visible"
                         >
-                            <motion.div className="w-full md:w-1/2 flex-shrink-0" variants={itemVariants}>
+                            <motion.div className="w-full md:w-1/2 shrink-0" variants={itemVariants}>
                                 <AlbumCard album={albums[0]} isLarge={true} />
                             </motion.div>
                             <div className="w-full md:w-1/2 grid grid-cols-2">

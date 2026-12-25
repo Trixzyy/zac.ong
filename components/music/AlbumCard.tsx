@@ -35,7 +35,7 @@ export default function AlbumCard({ album, isLarge = false }: AlbumCardProps) {
                         className={`w-full h-full object-cover transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
                         onLoad={() => setImageLoaded(true)}
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent opacity-70" />
+                    <div className="absolute inset-0 bg-linear-to-t from-black to-transparent opacity-70" />
                 </div>
             </MotionDiv>
             <div className="absolute bottom-0 left-0 right-0 p-4 text-white pointer-events-none">

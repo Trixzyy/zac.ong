@@ -92,7 +92,7 @@ export default function DiscordProfile() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2 }}
-                        className="flex items-center space-x-1"
+                        className="flex items-center gap-1"
                     >
                         {customStatus.emoji && renderEmoji(customStatus.emoji)}
                         <span className="text-sm text-gray-600 dark:text-gray-400">{customStatus.state}</span>

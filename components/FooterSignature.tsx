@@ -34,7 +34,7 @@ export function FooterSignature() {
             type="button"
             onMouseEnter={handleMouseEnter}
             onMouseLeave={handleMouseLeave}
-            className="relative inline-flex items-center justify-center text-sm text-grey-500 dark:text-grey-400 hover:text-grey-800 dark:hover:text-grey-100 transition-colors duration-300 focus:outline-none"
+            className="relative inline-flex items-center justify-center text-sm text-grey-500 dark:text-grey-400 hover:text-grey-800 dark:hover:text-grey-100 transition-colors duration-300 focus:outline-hidden"
         >
             {/* Base label */}
             <span
