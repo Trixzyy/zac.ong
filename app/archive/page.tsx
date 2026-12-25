@@ -1,17 +1,17 @@
-import { allPosts } from "@/.contentlayer/generated";
 import Link from "next/link";
-import React from "react";
+
+import { getPosts } from "@/lib/content";
 
 export default function ArchivePage() {
-    const archivedPosts = allPosts.filter((post) => post.archived);
+    const archivedPosts = getPosts().filter((post) => post.archived);
 
     return (
         <div>
             <h1 className="text-2xl flex gap-2 items-center my-6 cursor-pointer">Archived Posts</h1>
             {archivedPosts.length > 0 ? (
                 archivedPosts.map((post) => (
-                    <article key={post._id} className="mb-8">
-                        <Link href={post.slug} className="flex justify-between items-start">
+                    <article key={post.slug} className="mb-8">
+                        <Link href={`/posts/${post.slug}`} className="flex justify-between items-start">
                             <h2 className="text-lg hover:underline decoration-grey-100 hover:decoration-1 mb-1">
                                 {post.title}
                             </h2>

@@ -1,8 +1,8 @@
-import { Post } from "@/.contentlayer/generated";
+import type { PostSummary } from "./BlogIndex";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface BlogThumbnailProps {
-    hoveredPost: Post | null;
+    hoveredPost: PostSummary | null;
     mousePosition: { x: number; y: number };
 }
 
@@ -11,7 +11,7 @@ export default function BlogThumbnail({ hoveredPost, mousePosition }: BlogThumbn
         <AnimatePresence>
             {hoveredPost && hoveredPost.image && (
                 <motion.div
-                    key={hoveredPost._id}
+                    key={hoveredPost.slug}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}

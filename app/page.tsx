@@ -1,4 +1,3 @@
-import { Post, allPosts } from "@/.contentlayer/generated";
 import Link from "next/link";
 import { MotionDiv, MotionHeader } from "@/components/motion";
 import SocialLinks from "@/components/ui/ExternalLink";

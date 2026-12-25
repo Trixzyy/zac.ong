@@ -26,7 +26,21 @@ em {
     @apply underline decoration-1 cursor-pointer;
 }
 
-.katex-display {
-    font-size: 1.2em; /* Adjust as needed */
-    text-align: center;
+/* Shiki emits both palettes as variables. Pick one per theme. */
+.shiki,
+.shiki span {
+    color: var(--shiki-light);
+}
+
+.shiki {
+    background-color: var(--shiki-light-bg);
+}
+
+html.dark .shiki,
+html.dark .shiki span {
+    color: var(--shiki-dark);
+}
+
+html.dark .shiki {
+    background-color: var(--shiki-dark-bg);
 }

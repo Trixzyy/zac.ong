@@ -1,11 +1,11 @@
-import { Post } from "@/.contentlayer/generated";
+import type { PostSummary } from "./BlogIndex";
 import { formatDistance } from "date-fns";
 import Link from "next/link";
 import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface BlogPostItemProps {
-    post: Post;
+    post: PostSummary;
     isHovered: boolean;
     onHover: (id: string | null) => void;
     hoveredId: string | null;
@@ -29,11 +29,11 @@ export default function BlogPostItem({ post, isHovered, onHover, hoveredId }: Bl
         <div
             ref={containerRef}
             className="relative py-3"
-            onMouseEnter={() => onHover(post._id)}
+            onMouseEnter={() => onHover(post.slug)}
             onMouseLeave={() => onHover(null)}
             onMouseMove={handleMouseMove}
         >
-            <Link href={post.slug}>
+            <Link href={`/posts/${post.slug}`}>
                 <article className={`transition-opacity duration-300 ${
                     !isHovered && hoveredId ? 'opacity-30' : 'opacity-100'
                 }`}>
@@ -42,7 +42,7 @@ export default function BlogPostItem({ post, isHovered, onHover, hoveredId }: Bl
                             {post.title}
                         </h2>
                         <span className="text-sm text-grey-500 shrink-0 ml-4">
-                            {formatDistance(new Date(post.date), new Date(), {
+                            {formatDistance(post.date, new Date(), {
                                 addSuffix: true,
                             })}
                         </span>
@@ -52,7 +52,7 @@ export default function BlogPostItem({ post, isHovered, onHover, hoveredId }: Bl
                             {post.description}
                         </p>
                     )}
-                    {post.tags && (
+                    {post.tags.length > 0 && (
                         <div className="flex gap-2 mt-2">
                             {post.tags.map((tag) => (
                                 <span 

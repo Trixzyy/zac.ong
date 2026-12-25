@@ -5,7 +5,6 @@ import { Newsreader } from "next/font/google";
 import { ThemeProvider } from "@/components/theme-provider";
 import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
-import Script from "next/script";
 import { Navbar } from "@/components/navbar";
 import { FooterSignature } from "@/components/FooterSignature";
 import { Toaster } from "sonner";
@@ -45,9 +44,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
             lang="en"
             className={`${kaisei.variable} ${newsreader.variable} ${newsreaderRegular.variable} ${GeistSans.variable} ${GeistMono.variable}`}
         >
-            <head>
-                <link href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" rel="stylesheet" />
-            </head>
             <body className="antialiased bg-grey-50 dark:bg-grey-950 text-grey-800 dark:text-grey-100">
                 <Toaster richColors />
 
@@ -84,11 +80,6 @@ export default function RootLayout({ children }: RootLayoutProps) {
                     <SpeedInsights />
                 </ThemeProvider>
             </body>
-            {process.env.NODE_ENV === "production" && (
-                <>
-
-                </>
-            )}
         </html>
     );
 }
