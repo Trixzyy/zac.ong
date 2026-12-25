@@ -1,4 +1,8 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 import { ModeToggle } from "@/components/mode-toggle";
 
 const navItems = {
@@ -17,10 +21,13 @@ const navItems = {
 };
 
 export function Navbar() {
+    const pathname = usePathname();
+
     return (
-        <aside className="ml-[-8px] mb-12 mt-10 tracking-tight">
+        <header className="ml-[-8px] mb-12 mt-10 tracking-tight">
             <div className="lg:sticky lg:top-20">
                 <nav
+                    aria-label="Main"
                     className="flex flex-row items-start relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative justify-end"
                     id="nav"
                 >
@@ -30,6 +37,7 @@ export function Navbar() {
                                 <Link
                                     key={path}
                                     href={path}
+                                    aria-current={pathname === path ? "page" : undefined}
                                     className="transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2"
                                 >
                                     {name}
@@ -42,6 +50,6 @@ export function Navbar() {
                     </div>
                 </nav>
             </div>
-        </aside>
+        </header>
     );
 }
