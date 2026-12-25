@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 import { MotionDiv } from "@/components/motion";
 import Link from "next/link";
@@ -28,42 +28,31 @@ export default function BlogIndex({ posts }: { posts: PostSummary[] }) {
         setMousePosition({ x: e.clientX, y: e.clientY });
     };
 
-    const hoveredPost = hoveredId ? posts.find((post) => post.slug === hoveredId) ?? null : null;
+    const hoveredPost = hoveredId ? (posts.find((post) => post.slug === hoveredId) ?? null) : null;
 
     return (
-        <MotionDiv 
-            initial="hidden" 
-            animate="visible" 
-            variants={variant}
-            onMouseMove={handleMouseMove}
-        >
+        <MotionDiv initial="hidden" animate="visible" variants={variant} onMouseMove={handleMouseMove}>
             <div className="max-w-2xl">
                 <h1 className="font-medium text-3xl tracking-tight mb-8">Blog</h1>
 
                 <div className="divide-y divide-grey-100/10">
                     {posts.map((post) => (
-                            <BlogPostItem
-                                key={post.slug}
-                                post={post}
-                                isHovered={hoveredId === post.slug}
-                                onHover={setHoveredId}
-                                hoveredId={hoveredId}
-                            />
-                        ))}
+                        <BlogPostItem
+                            key={post.slug}
+                            post={post}
+                            isHovered={hoveredId === post.slug}
+                            onHover={setHoveredId}
+                            hoveredId={hoveredId}
+                        />
+                    ))}
                 </div>
 
-                <Link
-                    href="/archive"
-                    className="text-sm mt-12 inline-block decoration-grey-100 "
-                >
+                <Link href="/archive" className="text-sm mt-12 inline-block decoration-grey-100 ">
                     View Archived Posts
                 </Link>
             </div>
 
-            <BlogThumbnail 
-                hoveredPost={hoveredPost}
-                mousePosition={mousePosition}
-            />
+            <BlogThumbnail hoveredPost={hoveredPost} mousePosition={mousePosition} />
         </MotionDiv>
     );
 }

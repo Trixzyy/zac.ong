@@ -3,19 +3,19 @@
 @tailwind utilities;
 
 html {
-  scrollbar-gutter: stable;
+    scrollbar-gutter: stable;
 }
 
 html.dark {
-  color-scheme: dark;
+    color-scheme: dark;
 }
 
 html.light {
-  color-scheme: light;
+    color-scheme: light;
 }
 
 body {
-  overflow-y: scroll;
+    overflow-y: scroll;
 }
 
 em {

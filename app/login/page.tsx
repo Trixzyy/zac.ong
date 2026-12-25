@@ -10,6 +10,7 @@ export default async function Page() {
     return (
         <>
             <h1>Sign in</h1>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a route handler that must not be prefetched */}
             <a href="/login/github">Sign in with GitHub</a>
         </>
     );

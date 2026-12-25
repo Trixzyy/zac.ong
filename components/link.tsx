@@ -8,7 +8,7 @@ export const Link = React.forwardRef(
                 <a {...props} ref={ref} />
             </HeadlessDataInteractive>
         );
-    }
+    },
 );
 
 Link.displayName = "Link";

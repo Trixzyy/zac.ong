@@ -1,5 +1,6 @@
+/* eslint-disable @next/next/no-img-element -- replaced later in this branch */
 import type { PostSummary } from "./BlogIndex";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 
 interface BlogThumbnailProps {
     hoveredPost: PostSummary | null;
@@ -20,17 +21,13 @@ export default function BlogThumbnail({ hoveredPost, mousePosition }: BlogThumbn
                     style={{
                         left: mousePosition.x + 20,
                         top: mousePosition.y - 60,
-                        width: '240px',
-                        height: '135px',
+                        width: "240px",
+                        height: "135px",
                     }}
                 >
-                    <img
-                        src={hoveredPost.image}
-                        alt={hoveredPost.title}
-                        className="w-full h-full object-cover"
-                    />
+                    <img src={hoveredPost.image} alt={hoveredPost.title} className="w-full h-full object-cover" />
                 </motion.div>
             )}
         </AnimatePresence>
     );
-} 
+}

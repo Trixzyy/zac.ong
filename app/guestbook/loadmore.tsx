@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- replaced later in this branch */
 "use client";
 import { Button } from "@/components/button";
 import * as React from "react";
@@ -66,7 +67,7 @@ const LoadMore = <T extends string | number = any>({
                 .catch(() => {})
                 .finally(() => setLoading(false));
         },
-        [loadMoreAction]
+        [loadMoreAction],
     );
 
     React.useEffect(() => {

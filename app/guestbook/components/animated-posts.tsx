@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import { motion } from 'framer-motion';
-import Image from 'next/image';
+import { motion } from "motion/react";
+import Image from "next/image";
 import type { PostsQuery } from "@/app/guestbook/page";
 
 interface AnimatedPostsProps {
-    posts: PostsQuery[]
+    posts: PostsQuery[];
 }
 
 const AnimatedPosts = ({ posts }: AnimatedPostsProps) => {
@@ -13,43 +13,39 @@ const AnimatedPosts = ({ posts }: AnimatedPostsProps) => {
         hidden: {},
         visible: {
             transition: {
-                staggerChildren: 0.15
-            }
-        }
+                staggerChildren: 0.15,
+            },
+        },
     };
 
     const itemVariants = {
-        hidden: { 
-            opacity: 0, 
-            y: 20, 
-            scale: 0.95
+        hidden: {
+            opacity: 0,
+            y: 20,
+            scale: 0.95,
         },
         visible: {
             opacity: 1,
             y: 0,
             scale: 1,
             transition: {
-                type: "spring",
+                type: "spring" as const,
                 stiffness: 100,
                 damping: 12,
-                duration: 0.5
-            }
-        }
+                duration: 0.5,
+            },
+        },
     };
 
     return (
-        <motion.ul 
+        <motion.ul
             variants={containerVariants}
             initial="hidden"
             animate="visible"
             className="grid grid-cols-12 gap-6 mt-8"
         >
             {posts.map((post) => (
-                <motion.li 
-                    key={post.id} 
-                    variants={itemVariants}
-                    className="flex col-span-12 sm:col-span-6"
-                >
+                <motion.li key={post.id} variants={itemVariants} className="flex col-span-12 sm:col-span-6">
                     <div className="rounded-xl flex flex-col justify-between space-y-4 h-full w-full p-6 bg-white/5 dark:bg-grey-900/20 border border-grey-200/20 dark:border-grey-800/20 transition-colors">
                         <p className="leading-relaxed text-grey-900 dark:text-grey-50">{post.message}</p>
 
@@ -71,9 +67,9 @@ const AnimatedPosts = ({ posts }: AnimatedPostsProps) => {
                             </div>
                             {post.signature && (
                                 <div className="dark:invert opacity-80">
-                                    <Image 
-                                        alt="signature" 
-                                        src={post.signature} 
+                                    <Image
+                                        alt="signature"
+                                        src={post.signature}
                                         width={180}
                                         height={180}
                                         className="select-none"

@@ -29,12 +29,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
 
     return (
         <section>
-            <MotionDiv
-                initial="hidden"
-                animate="visible"
-                variants={variant}
-                className="space-y-6 rounded-xl"
-            >
+            <MotionDiv initial="hidden" animate="visible" variants={variant} className="space-y-6 rounded-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-1">
                         <h1 className="font-medium text-3xl tracking-tight">Guestbook</h1>
@@ -44,7 +39,7 @@ export default async function RootLayout({ children }: RootLayoutProps) {
                     <div className="mt-4 sm:mt-0">
                         {user ? (
                             <div className="flex flex-row gap-4 items-center">
-                                <SignDialog user={user} />
+                                <SignDialog />
                                 <form action={logout}>
                                     <Button plain type="submit" className="flex items-center gap-2">
                                         <SignOutIcon />

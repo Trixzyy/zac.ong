@@ -1,6 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import React, { useState, useRef, useEffect } from "react";
+import { motion, AnimatePresence } from "motion/react";
+import { ChevronDown, ChevronUp } from "lucide-react";
 
 interface Option {
     value: string;
@@ -24,9 +24,9 @@ export default function CustomSelect({ value, onChange, options }: CustomSelectP
             }
         }
 
-        document.addEventListener('mousedown', handleClickOutside);
+        document.addEventListener("mousedown", handleClickOutside);
         return () => {
-            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener("mousedown", handleClickOutside);
         };
     }, []);
 
@@ -37,11 +37,8 @@ export default function CustomSelect({ value, onChange, options }: CustomSelectP
                 onClick={() => setIsOpen(!isOpen)}
                 whileTap={{ scale: 0.98 }}
             >
-                <span>{options.find(option => option.value === value)?.label}</span>
-                <motion.div
-                    animate={{ scale: isOpen ? 1.1 : 1 }}
-                    transition={{ duration: 0.3 }}
-                >
+                <span>{options.find((option) => option.value === value)?.label}</span>
+                <motion.div animate={{ scale: isOpen ? 1.1 : 1 }} transition={{ duration: 0.3 }}>
                     {isOpen ? <ChevronUp className="w-4 h-4 ml-2" /> : <ChevronDown className="w-4 h-4 ml-2" />}
                 </motion.div>
             </motion.div>
@@ -57,7 +54,7 @@ export default function CustomSelect({ value, onChange, options }: CustomSelectP
                         {options.map((option) => (
                             <motion.div
                                 key={option.value}
-                                className={`px-3 py-2 cursor-pointer text-white text-sm ${value === option.value ? 'bg-gray-700 dark:bg-gray-600' : 'hover:bg-gray-700 dark:hover:bg-gray-600'}`}
+                                className={`px-3 py-2 cursor-pointer text-white text-sm ${value === option.value ? "bg-gray-700 dark:bg-gray-600" : "hover:bg-gray-700 dark:hover:bg-gray-600"}`}
                                 onClick={() => {
                                     onChange(option.value);
                                     setIsOpen(false);

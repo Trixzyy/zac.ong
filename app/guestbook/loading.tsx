@@ -1,4 +1,3 @@
-import { Card } from "@/components/card";
 import { Skeleton } from "@/components/skeleton";
 
 const CardSkeleton = () => {

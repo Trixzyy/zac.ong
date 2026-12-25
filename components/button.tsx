@@ -82,20 +82,18 @@ const styles = {
     },
 };
 
-type ButtonProps = (
-    | { color?: keyof typeof styles.colors; outline?: never; plain?: never }
-    | { color?: never; outline: true; plain?: never }
-    | { color?: never; outline?: never; plain: true }
-) & { children: React.ReactNode } & (HeadlessButtonProps | React.ComponentPropsWithoutRef<typeof Link>);
+type ButtonProps = ({ color?: keyof typeof styles.colors; plain?: never } | { color?: never; plain: true }) & {
+    children: React.ReactNode;
+} & (HeadlessButtonProps | React.ComponentPropsWithoutRef<typeof Link>);
 
 export const Button = React.forwardRef(function Button(
-    { color, outline, plain, className, children, ...props }: ButtonProps,
-    ref: React.ForwardedRef<HTMLElement>
+    { color, plain, className, children, ...props }: ButtonProps,
+    ref: React.ForwardedRef<HTMLElement>,
 ) {
-    let classes = clsx(
+    const classes = clsx(
         className,
         styles.base,
-        plain ? styles.plain : clsx(styles.solid, styles.colors[color ?? "light"])
+        plain ? styles.plain : clsx(styles.solid, styles.colors[color ?? "light"]),
     );
 
     return "href" in props ? (

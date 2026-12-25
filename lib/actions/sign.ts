@@ -37,7 +37,7 @@ export async function sign(formData: FormData): Promise<SignResponse> {
 
     // Combined regex for various spam checks
     const spamRegex = /(.)\1{4,}|(.{2,})\2{2,}|[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]{5,}|(https?:\/\/[^\s]+)/g;
-     
+
     if (spamRegex.test(message)) {
         return {
             success: false,
@@ -52,7 +52,7 @@ export async function sign(formData: FormData): Promise<SignResponse> {
             error: "You have already signed the guestbook",
         };
     }
-    
+
     await db.execute({
         sql: "INSERT INTO post (id, created_at, message, user_id, signature) VALUES (?, ?, ?, ?, ?)",
         args: [generateId(15), Math.floor(Date.now() / 1000), message, user.id, signature],

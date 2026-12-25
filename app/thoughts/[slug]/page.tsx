@@ -52,7 +52,9 @@ export default async function ThoughtPage({ params }: PageProps) {
                     </p>
                     <p className="text-base mt-0 text-slate-700 dark:text-slate-200">•</p>
 
-                    <p className="text-base mt-0 text-slate-700 dark:text-slate-200">{thought.readingMinutes} min read</p>
+                    <p className="text-base mt-0 text-slate-700 dark:text-slate-200">
+                        {thought.readingMinutes} min read
+                    </p>
                 </div>
 
                 <Mdx source={thought.body} />

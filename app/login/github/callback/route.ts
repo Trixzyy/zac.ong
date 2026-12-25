@@ -57,7 +57,7 @@ export async function GET(request: Request): Promise<Response> {
                 JSON.stringify({
                     error: "Your github account must have a primary email address.",
                 }),
-                { status: 400, headers: { Location: "/login" } }
+                { status: 400, headers: { Location: "/login" } },
             );
         }
 

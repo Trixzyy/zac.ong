@@ -13,16 +13,16 @@ export default function ThoughtsPage() {
     return (
         <MotionDiv initial="hidden" animate="visible" variants={variant} className="space-y-4">
             {getThoughts().map((thought) => (
-                    <article key={thought.slug} className="">
-                        <Link href={`/thoughts/${thought.slug}`} className="flex gap-8 items-center">
-                            <span className="text-base">{format(thought.date, "yyyy-MM-dd")}</span>
+                <article key={thought.slug} className="">
+                    <Link href={`/thoughts/${thought.slug}`} className="flex gap-8 items-center">
+                        <span className="text-base">{format(thought.date, "yyyy-MM-dd")}</span>
 
-                            <h2 className="t hover:underline decoration-grey-100 hover:decoration-1 mb-1">
-                                {thought.title}
-                            </h2>
-                        </Link>
-                    </article>
-                ))}
+                        <h2 className="t hover:underline decoration-grey-100 hover:decoration-1 mb-1">
+                            {thought.title}
+                        </h2>
+                    </Link>
+                </article>
+            ))}
         </MotionDiv>
     );
 }

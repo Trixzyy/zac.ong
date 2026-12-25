@@ -18,10 +18,10 @@ const childVariants = {
 };
 
 const socialLinks = [
-    { href: 'https://github.com/Trixzyy', name: 'github', icon: '/socials/github.png' },
-    { href: 'https://x.com/trixzydev', name: 'x', icon: '/socials/x.png' },
-    { href: 'https://discord.com/users/992171799536218142', name: 'discord', icon: '/socials/discord.png' },
-]
+    { href: "https://github.com/Trixzyy", name: "github", icon: "/socials/github.png" },
+    { href: "https://x.com/trixzydev", name: "x", icon: "/socials/x.png" },
+    { href: "https://discord.com/users/992171799536218142", name: "discord", icon: "/socials/discord.png" },
+];
 
 export default function Home() {
     return (
@@ -31,12 +31,11 @@ export default function Home() {
             </MotionHeader>
 
             <MotionDiv variants={childVariants} className=" dark:text-grey-100 text-grey-800 mt-10 space-y-5">
-                <p>
-                    I’m a Computer Science student building scalable web systems.
-                </p>
+                <p>I’m a Computer Science student building scalable web systems.</p>
 
                 <p>
-                    I design APIs and data-driven applications. I’m interested in how software behaves in production, thinking about how it scales, fails, and recovers.
+                    I design APIs and data-driven applications. I’m interested in how software behaves in production,
+                    thinking about how it scales, fails, and recovers.
                 </p>
 
                 <p>

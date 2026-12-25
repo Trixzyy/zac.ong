@@ -3,18 +3,14 @@
 import { Button } from "@/components/button";
 import { Dialog, DialogActions, DialogBody, DialogTitle } from "@/components/dialog";
 import { Field, Label } from "@/components/fieldset";
-import { SignaturePad, cn } from "@/components/signature-pad";
+import { SignaturePad } from "@/components/signature-pad";
+import { cn } from "@/lib/cn";
 import { Textarea } from "@/components/textarea";
 import { sign } from "@/lib/actions/sign";
-import { User } from "lucia";
 import { FormEvent, useState } from "react";
 import { toast } from "sonner";
 
-type SignDialogProps = {
-    user: User;
-};
-
-export const SignDialog = ({ user }: SignDialogProps) => {
+export const SignDialog = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [localSignature, setLocalSignature] = useState<string>("");
     const [textInvalid, setTextInvalid] = useState(false);
@@ -42,7 +38,7 @@ export const SignDialog = ({ user }: SignDialogProps) => {
             } else {
                 toast.error(response.error);
             }
-        } catch (err) {
+        } catch {
             toast.error("An unexpected error occurred. Please try again later.");
         } finally {
             setFormLoading(false);
@@ -69,7 +65,7 @@ export const SignDialog = ({ user }: SignDialogProps) => {
                                 className={cn(
                                     "aspect-video h-40 mt-2 w-full rounded-lg border bg-transparent shadow dark:shadow-none",
                                     "border border-grey-950/10 dark:border-black/10 ",
-                                    "bg-transparent dark:bg-black/5"
+                                    "bg-transparent dark:bg-black/5",
                                 )}
                                 onChange={(value) => setLocalSignature(value ?? "")}
                             />

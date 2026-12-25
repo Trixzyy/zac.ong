@@ -110,9 +110,7 @@ export async function applyDiscordSchema(db: Client) {
 
     if (!(await indexExists(db, "user_discord_id_idx"))) {
         console.log("Creating user_discord_id_idx...");
-        await db.execute(
-            "CREATE UNIQUE INDEX user_discord_id_idx ON user(discord_id) WHERE discord_id IS NOT NULL"
-        );
+        await db.execute("CREATE UNIQUE INDEX user_discord_id_idx ON user(discord_id) WHERE discord_id IS NOT NULL");
     }
 }
 
@@ -165,7 +163,7 @@ export async function printSchemaSummary(db: Client) {
     }
 
     const indexes = await db.execute(
-        "SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name='user' AND name='user_discord_id_idx'"
+        "SELECT name, sql FROM sqlite_master WHERE type='index' AND tbl_name='user' AND name='user_discord_id_idx'",
     );
     for (const row of indexes.rows) {
         console.log(`\nindex ${row.name}: ${row.sql ?? ""}`);

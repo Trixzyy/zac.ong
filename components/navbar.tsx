@@ -36,11 +36,10 @@ export function Navbar() {
                                 </Link>
                             );
                         })}
-                        
                     </div>
                     <div className="ml-auto">
-                            <ModeToggle />
-                        </div>
+                        <ModeToggle />
+                    </div>
                 </nav>
             </div>
         </aside>

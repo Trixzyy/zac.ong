@@ -53,7 +53,9 @@ function readCollection<T extends object>(directory: string, schema: z.ZodType<T
 
             const parsed = schema.safeParse(vfile.data.matter);
             if (!parsed.success) {
-                throw new Error(`Invalid front matter in content/${directory}/${file}:\n${z.prettifyError(parsed.error)}`);
+                throw new Error(
+                    `Invalid front matter in content/${directory}/${file}:\n${z.prettifyError(parsed.error)}`,
+                );
             }
 
             const body = String(vfile);
@@ -78,5 +80,5 @@ export const getThoughts = cache(() => readCollection("thoughts", thoughtSchema)
 export const getPosts = cache(() =>
     readCollection("posts", postSchema)
         .filter((post) => !post.draft || process.env.NODE_ENV === "development")
-        .sort(byNewest)
+        .sort(byNewest),
 );
