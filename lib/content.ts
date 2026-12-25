@@ -74,3 +74,13 @@ export const getPosts = cache(() =>
         .filter((post) => !post.draft || process.env.NODE_ENV === "development")
         .sort(byNewest),
 );
+
+/** The fields a list of posts needs, so post bodies are never sent to the browser. */
+export const summarise = ({ slug, title, description, date, tags, image }: Post) => ({
+    slug,
+    title,
+    description,
+    date,
+    tags,
+    image,
+});

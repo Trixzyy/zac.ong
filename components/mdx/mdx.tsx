@@ -2,32 +2,27 @@ import "server-only";
 
 import { evaluate, type EvaluateOptions } from "@mdx-js/mdx";
 import rehypeShiki from "@shikijs/rehype";
-import type { ComponentPropsWithoutRef } from "react";
 import * as runtime from "react/jsx-runtime";
 import rehypeSlug from "rehype-slug";
+
+import { type Heading, rehypeHeadings } from "@/lib/mdx-headings";
 
 import { CodeBlock } from "./code-block";
 import { ContentImage } from "./content-image";
 
-const options = {
-    ...runtime,
-    rehypePlugins: [
-        rehypeSlug,
-        [rehypeShiki, { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }],
-    ],
-} as EvaluateOptions;
-
-const components = {
-    img: ContentImage,
-    pre: CodeBlock,
-    h1: (props: ComponentPropsWithoutRef<"h1">) => <h1 {...props} className="text-2xl" />,
-    h2: (props: ComponentPropsWithoutRef<"h2">) => <h2 {...props} className="text-xl" />,
-    h3: (props: ComponentPropsWithoutRef<"h3">) => <h3 {...props} className="text-lg" />,
-};
+const components = { img: ContentImage, pre: CodeBlock };
 
 /** Compiles MDX on the server, so no MDX runtime reaches the browser. */
-export async function Mdx({ source }: { source: string }) {
-    const { default: Content } = await evaluate(source, options);
+export async function renderMdx(source: string) {
+    const headings: Heading[] = [];
+    const { default: Content } = await evaluate(source, {
+        ...runtime,
+        rehypePlugins: [
+            rehypeSlug,
+            [rehypeHeadings, { headings }],
+            [rehypeShiki, { themes: { light: "github-light", dark: "github-dark" }, defaultColor: false }],
+        ],
+    } as EvaluateOptions);
 
-    return <Content components={components} />;
+    return { content: <Content components={components} />, headings };
 }

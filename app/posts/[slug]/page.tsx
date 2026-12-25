@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { Mdx } from "@/components/mdx/mdx";
-import * as motion from "motion/react-client";
+import { PostDate } from "@/components/blog/post-date";
+import { TableOfContents } from "@/components/blog/table-of-contents";
+import { renderMdx } from "@/components/mdx/mdx";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { PageHeader } from "@/components/page-header";
+import { Prose } from "@/components/prose";
 import { getPosts } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -10,11 +15,6 @@ export const dynamicParams = false;
 interface PageProps {
     params: Promise<{ slug: string }>;
 }
-
-const variant = {
-    hidden: { opacity: 0, y: -50 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
 
 async function getPost(params: PageProps["params"]) {
     const { slug } = await params;
@@ -37,31 +37,28 @@ export default async function PostPage({ params }: PageProps) {
         notFound();
     }
 
+    const { content, headings } = await renderMdx(post.body);
+
     return (
-        <div>
-            <motion.div initial="hidden" animate="visible" variants={variant}>
-                <article className="py-6 prose dark:prose-invert">
-                    <div className="mb-10">
-                        <h1 className="mb-2 text-2xl">{post.title}</h1>
-
-                        <div className="flex gap-x-2">
-                            <p className="text-base mt-0 text-slate-700 dark:text-slate-200">
-                                {post.date.toLocaleDateString("en-US", {
-                                    year: "numeric",
-                                    month: "long",
-                                    day: "numeric",
-                                })}
-                            </p>
-                            <p className="text-base mt-0 text-slate-700 dark:text-slate-200">•</p>
-
-                            <p className="text-base mt-0 text-slate-700 dark:text-slate-200">
-                                {post.readingMinutes} min read
-                            </p>
-                        </div>
-                    </div>
-                    <Mdx source={post.body} />
-                </article>
-            </motion.div>
-        </div>
+        <Stagger>
+            <article>
+                <PageHeader title={post.title}>
+                    <PostDate date={post.date} /> · {post.readingMinutes} min read
+                </PageHeader>
+                {headings.length > 0 && (
+                    <StaggerItem className="mt-6">
+                        <TableOfContents headings={headings} />
+                    </StaggerItem>
+                )}
+                <StaggerItem className="mt-10">
+                    <Prose>{content}</Prose>
+                </StaggerItem>
+            </article>
+            <StaggerItem className="mt-10">
+                <Link href={post.archived ? "/archive" : "/blog"} className="inline-link">
+                    {post.archived ? "Back to the archive" : "Back to the blog"}
+                </Link>
+            </StaggerItem>
+        </Stagger>
     );
 }

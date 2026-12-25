@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { Mdx } from "@/components/mdx/mdx";
+import { renderMdx } from "@/components/mdx/mdx";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { PageHeader } from "@/components/page-header";
+import { Prose } from "@/components/prose";
 import { getPages } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -28,12 +31,14 @@ export default async function ContentPage({ params }: PageProps) {
     const page = await getPage(params);
     if (!page) notFound();
 
+    const { content } = await renderMdx(page.body);
+
     return (
-        <article className="py-6 prose dark:prose-invert">
-            <h1>{page.title}</h1>
-            {page.description && <p className="text-xl">{page.description}</p>}
-            <hr />
-            <Mdx source={page.body} />
-        </article>
+        <Stagger>
+            <PageHeader title={page.title}>{page.description}</PageHeader>
+            <StaggerItem className="mt-10">
+                <Prose>{content}</Prose>
+            </StaggerItem>
+        </Stagger>
     );
 }
