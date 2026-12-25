@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-
 import { NowPlaying } from "@/components/music/now-playing";
 import { PeriodNav } from "@/components/music/period-nav";
 import { RecentTracks, RecentTracksSkeleton } from "@/components/music/recent-tracks";
@@ -8,12 +6,13 @@ import { TopAlbums, TopAlbumsSkeleton } from "@/components/music/top-albums";
 import { TopArtists, TopArtistsSkeleton } from "@/components/music/top-artists";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
+import { pageMetadata } from "@/lib/metadata";
 import { isMusicConfigured } from "@/lib/music/listenbrainz";
 import { parsePeriod } from "@/lib/music/periods";
 
 const DESCRIPTION = "What’s usually playing while I build.";
 
-export const metadata: Metadata = { title: "Music", description: DESCRIPTION };
+export const metadata = pageMetadata({ title: "Music", description: DESCRIPTION });
 
 interface PageProps {
     searchParams: Promise<{ period?: string | string[] }>;

@@ -10,7 +10,10 @@ import { signOut } from "@/lib/actions/sign-out";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
 import { hasSigned, listEntries } from "@/lib/guestbook/entries";
+import { pageMetadata } from "@/lib/metadata";
 import { MAX_MESSAGE_LENGTH } from "@/lib/guestbook/schema";
+
+export const metadata = pageMetadata({ title: "Guestbook", description: "Leave your mark, share your thoughts." });
 
 export const dynamic = "force-dynamic";
 

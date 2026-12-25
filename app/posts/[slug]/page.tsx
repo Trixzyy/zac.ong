@@ -9,6 +9,8 @@ import { Stagger, StaggerItem } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Prose } from "@/components/prose";
 import { getPosts } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+import { absoluteUrl, site } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -27,7 +29,10 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const post = await getPost(params);
-    return post ? { title: post.title, description: post.description } : {};
+    if (!post) return {};
+
+    const { title, description, date, tags } = post;
+    return pageMetadata({ title, description, article: { publishedTime: date.toISOString(), tags } });
 }
 
 export default async function PostPage({ params }: PageProps) {
@@ -39,8 +44,23 @@ export default async function PostPage({ params }: PageProps) {
 
     const { content, headings } = await renderMdx(post.body);
 
+    const structuredData = {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.date.toISOString(),
+        url: absoluteUrl(`/posts/${post.slug}`),
+        author: { "@type": "Person", name: site.author, url: site.url },
+    };
+
     return (
         <Stagger>
+            <script
+                type="application/ld+json"
+                // Escaping "<" keeps a title from ever closing the script element.
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+            />
             <article>
                 <PageHeader title={post.title}>
                     <PostDate date={post.date} /> · {post.readingMinutes} min read

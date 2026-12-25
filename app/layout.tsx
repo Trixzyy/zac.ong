@@ -1,4 +1,5 @@
 import "./globals.css";
+import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Newsreader } from "next/font/google";
@@ -7,6 +8,8 @@ import localFont from "next/font/local";
 import { Analytics } from "@/components/analytics";
 import { MotionProvider } from "@/components/motion";
 import { Navbar } from "@/components/navbar";
+import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import { FooterSignature } from "@/components/FooterSignature";
 import { Toaster } from "@/components/toaster";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -30,9 +33,22 @@ const kaisei = localFont({
     display: "swap",
 });
 
-export const metadata = {
-    title: "zac.ong",
-    description: "my personal website",
+export const metadata: Metadata = {
+    ...pageMetadata(),
+    metadataBase: new URL(site.url),
+    title: { default: site.name, template: `%s | ${site.name}` },
+    alternates: {
+        // Resolved against the current page, so every page points to its own address on zac.ong.
+        canonical: "./",
+        types: { "application/rss+xml": [{ url: "/feed.xml", title: site.name }] },
+    },
+};
+
+export const viewport: Viewport = {
+    themeColor: [
+        { media: "(prefers-color-scheme: light)", color: "#f7f6f6" },
+        { media: "(prefers-color-scheme: dark)", color: "#1c1917" },
+    ],
 };
 
 interface RootLayoutProps {
@@ -42,7 +58,9 @@ interface RootLayoutProps {
 export default function RootLayout({ children }: RootLayoutProps) {
     return (
         <html
-            lang="en"
+            lang="en-GB"
+            // The theme script sets a class on this element before React loads.
+            suppressHydrationWarning
             className={`${kaisei.variable} ${newsreader.variable} ${newsreaderRegular.variable} ${GeistSans.variable} ${GeistMono.variable}`}
         >
             <body className="antialiased bg-grey-50 dark:bg-grey-950 text-grey-800 dark:text-grey-100">
@@ -59,9 +77,11 @@ export default function RootLayout({ children }: RootLayoutProps) {
                                 href="https://github.com/Trixzyy/zac.ong"
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                aria-label="Source code on GitHub"
                                 className="text-grey-500 dark:text-grey-400 hover:text-grey-700 dark:hover:text-grey-200 transition-colors duration-300"
                             >
                                 <svg
+                                    aria-hidden
                                     width="30"
                                     height="30"
                                     viewBox="0 0 24 24"

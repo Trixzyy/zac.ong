@@ -1,15 +1,15 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 
 import { PostList } from "@/components/blog/post-list";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { getPosts, summarise } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
     title: "Archive",
     description: "Older posts, kept for the record.",
-};
+});
 
 export default function ArchivePage() {
     const posts = getPosts().filter((post) => post.archived);

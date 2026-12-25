@@ -8,3 +8,5 @@ export const site = {
 } as const;
 
 export const absoluteUrl = (path: string) => new URL(path, site.url).toString();
+
+export const ogImageSize = { width: 1200, height: 630 };

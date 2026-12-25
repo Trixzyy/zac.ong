@@ -6,6 +6,7 @@ import { Stagger, StaggerItem } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
 import { Prose } from "@/components/prose";
 import { getPages } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
 
 export const dynamicParams = false;
 
@@ -24,7 +25,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
     const page = await getPage(params);
-    return page ? { title: page.title, description: page.description } : {};
+    return page ? pageMetadata(page) : {};
 }
 
 export default async function ContentPage({ params }: PageProps) {
