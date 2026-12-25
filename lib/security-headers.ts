@@ -22,7 +22,6 @@ const directives: Record<string, string[]> = {
         "https://coverartarchive.org",
         "https://archive.org",
         "https://*.archive.org",
-        "https://i.scdn.co",
         ...vercelToolbar,
     ],
     // The video in the post "AGI isn't coming ... soon".

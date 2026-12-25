@@ -31,26 +31,25 @@ const artistsSchema = z.object({
     payload: z.object({ artists: z.array(z.object({ artist_name: z.string(), listen_count: count })) }),
 });
 
+const trackSchema = z.object({
+    track_name: z.string(),
+    artist_name: z.string(),
+    release_name: z.string().nullish(),
+    mbid_mapping: z
+        .object({
+            ...coverArt,
+            release_group_mbid: z.string().nullish(),
+            artists: z.array(z.object({ artist_credit_name: z.string() })).nullish(),
+        })
+        .nullish(),
+});
+
 const listensSchema = z.object({
-    payload: z.object({
-        listens: z.array(
-            z.object({
-                listened_at: z.number(),
-                track_metadata: z.object({
-                    track_name: z.string(),
-                    artist_name: z.string(),
-                    release_name: z.string().nullish(),
-                    mbid_mapping: z
-                        .object({
-                            ...coverArt,
-                            release_group_mbid: z.string().nullish(),
-                            artists: z.array(z.object({ artist_credit_name: z.string() })).nullish(),
-                        })
-                        .nullish(),
-                }),
-            }),
-        ),
-    }),
+    payload: z.object({ listens: z.array(z.object({ listened_at: z.number(), track_metadata: trackSchema })) }),
+});
+
+const playingNowSchema = z.object({
+    payload: z.object({ listens: z.array(z.object({ track_metadata: trackSchema })) }),
 });
 
 type ListenResponse = z.infer<typeof listensSchema>["payload"]["listens"][number];
@@ -67,10 +66,13 @@ export interface Artist {
     plays: number;
 }
 
-export interface Track {
+export interface Song {
     name: string;
     artist: string;
     artwork: string | null;
+}
+
+export interface Track extends Song {
     /** Milliseconds since 1970. */
     playedAt: number;
 }
@@ -173,13 +175,23 @@ export async function getTopMusic(period: Period, limit = 5, now = new Date()): 
     return listens && countListens(listens, limit);
 }
 
+const toSong = (track: z.infer<typeof trackSchema>): Song => ({
+    name: track.track_name,
+    artist: track.artist_name,
+    artwork: artworkUrl(track.mbid_mapping),
+});
+
 export async function getRecentTracks(limit = 10): Promise<Track[]> {
     const data = await request(`/user/:user/listens?count=${limit}`, listensSchema);
 
-    return (data?.payload.listens ?? []).slice(0, limit).map(({ listened_at, track_metadata: track }) => ({
-        name: track.track_name,
-        artist: track.artist_name,
-        artwork: artworkUrl(track.mbid_mapping),
-        playedAt: listened_at * 1000,
-    }));
+    return (data?.payload.listens ?? [])
+        .slice(0, limit)
+        .map(({ listened_at, track_metadata }) => ({ ...toSong(track_metadata), playedAt: listened_at * 1000 }));
+}
+
+/** The song playing at this moment. Only scrobblers that write to ListenBrainz directly report one. */
+export async function getNowPlaying(): Promise<Song | null> {
+    const data = await request("/user/:user/playing-now", playingNowSchema);
+    const listen = data?.payload.listens[0];
+    return listen ? toSong(listen.track_metadata) : null;
 }

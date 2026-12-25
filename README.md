@@ -73,7 +73,7 @@ archived: false # optional, moves the post from /blog to /archive
 - `lib/content.ts` reads and validates the posts. MDX is compiled on the server, so none of it reaches the browser.
 - `lib/auth` handles OAuth and sessions. The browser holds a random token, and the database only its hash.
 - `lib/guestbook` holds the rules for entries, and `lib/actions` the server actions that use them.
-- `lib/music` reads from ListenBrainz on the server and caches the result.
+- `lib/music` reads from ListenBrainz on the server and caches the result. An open music page asks `/api/music/live` for the current song every 20 seconds.
 - `lib/security-headers.ts` lists every outside host the browser may contact. Add new ones there.
 
 ## Using this code

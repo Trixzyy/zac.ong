@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { getRecentTracks, getTopMusic, isMusicConfigured } from "@/lib/music/listenbrainz";
+import { getNowPlaying, getRecentTracks, getTopMusic, isMusicConfigured } from "@/lib/music/listenbrainz";
 import { parsePeriod, periodHref, periodRange } from "@/lib/music/periods";
 import { relativeTime } from "@/lib/music/relative-time";
 
@@ -152,6 +152,14 @@ describe("ListenBrainz", () => {
             playedAt: Date.parse("2026-02-18T11:28:29Z"),
         });
         expect(tracks[1].artwork).toBeNull();
+    });
+
+    it("reads the song playing now, if any", async () => {
+        const { track_metadata } = listen("2026-02-18T11:20:00Z");
+        serve(noStatistics, () => [{ playing_now: true, track_metadata }]);
+        expect(await getNowPlaying()).toEqual({ name: "Song", artist: "Artist", artwork: null });
+        serve(noStatistics);
+        expect(await getNowPlaying()).toBeNull();
     });
 
     it("rejects an unexpected shape", async () => {

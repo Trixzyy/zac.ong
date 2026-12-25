@@ -1,3 +1,4 @@
+import { LiveMusicProvider } from "@/components/music/live-music";
 import { NowPlaying } from "@/components/music/now-playing";
 import { PeriodNav } from "@/components/music/period-nav";
 import { RecentTracks, RecentTracksSkeleton } from "@/components/music/recent-tracks";
@@ -24,10 +25,9 @@ export default async function MusicPage({ searchParams }: PageProps) {
     return (
         <Stagger>
             <PageHeader title="Music">{DESCRIPTION}</PageHeader>
-            <NowPlaying />
-
             {isMusicConfigured() ? (
-                <>
+                <LiveMusicProvider>
+                    <NowPlaying />
                     <StaggerItem className="mt-10">
                         <PeriodNav current={period} />
                     </StaggerItem>
@@ -46,7 +46,7 @@ export default async function MusicPage({ searchParams }: PageProps) {
                             <RecentTracks />
                         </Section>
                     </StaggerItem>
-                </>
+                </LiveMusicProvider>
             ) : (
                 <StaggerItem className="mt-10">
                     <Notice>My listening history isn&apos;t connected yet. Check back soon.</Notice>

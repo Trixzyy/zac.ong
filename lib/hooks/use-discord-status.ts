@@ -23,18 +23,10 @@ interface Activity {
     emoji?: Emoji;
 }
 
-interface Spotify {
-    song: string;
-    artist: string;
-    album: string;
-    album_art_url: string | null;
-}
-
 interface Presence {
     discord_status: "online" | "idle" | "dnd" | "offline";
     discord_user: { id: string; username: string; avatar: string | null };
     activities: Activity[];
-    spotify: Spotify | null;
 }
 
 interface CustomStatus {
@@ -120,7 +112,6 @@ export function useDiscordStatus() {
     return {
         discordStatus: presence,
         customStatus: customStatusOf(presence),
-        music: presence?.spotify ?? null,
         avatar: avatar ? `https://cdn.discordapp.com/avatars/${site.discordUserId}/${avatar}?size=256` : null,
     };
 }

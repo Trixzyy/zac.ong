@@ -2,16 +2,16 @@
 
 import { AnimatePresence, motion } from "motion/react";
 
+import { useLiveMusic } from "@/components/music/live-music";
 import { TrackRow } from "@/components/music/track-row";
-import { useDiscordStatus } from "@/lib/hooks/use-discord-status";
 
-/** The song playing on Spotify at this moment, from the live connection the home page also uses. */
+/** The song playing at this moment, on whichever service the scrobbler reports. */
 export function NowPlaying() {
-    const { music } = useDiscordStatus();
+    const song = useLiveMusic()?.nowPlaying;
 
     return (
         <AnimatePresence initial={false}>
-            {music && (
+            {song && (
                 <motion.section
                     aria-label="Listening now"
                     initial={{ opacity: 0, height: 0 }}
@@ -23,11 +23,10 @@ export function NowPlaying() {
                     <div className="mt-6 rounded-md border border-grey-200 px-3 dark:border-grey-700">
                         {/* A new key per song resets the artwork's loading state. */}
                         <TrackRow
-                            key={`${music.song}-${music.artist}`}
-                            name={music.song}
-                            // Lanyard separates several artists with semicolons.
-                            artist={music.artist.replaceAll("; ", ", ")}
-                            artwork={music.album_art_url}
+                            key={`${song.name}-${song.artist}`}
+                            name={song.name}
+                            artist={song.artist}
+                            artwork={song.artwork}
                         >
                             <span className="flex items-center gap-2">
                                 <span aria-hidden className="size-2 rounded-full bg-green-500" />

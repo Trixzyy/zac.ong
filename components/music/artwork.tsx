@@ -28,7 +28,7 @@ export function Artwork({ src, sizes, className }: ArtworkProps) {
                     src={src}
                     alt=""
                     fill
-                    // The Cover Art Archive and Spotify already serve resized files.
+                    // The Cover Art Archive already serves resized files.
                     unoptimized
                     sizes={sizes}
                     // A cached image can finish before React attaches onLoad.
