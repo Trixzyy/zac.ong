@@ -4,11 +4,14 @@ const isPreview = process.env.VERCEL_ENV === "preview";
 // Vercel's comment toolbar only loads on preview deployments.
 const vercelToolbar = isPreview ? ["https://vercel.live"] : [];
 
+// React's debugging tools use eval, and Vercel Analytics loads a debug script from its own host.
+const developmentScripts = isDevelopment ? ["'unsafe-eval'", "https://va.vercel-scripts.com"] : [];
+
 const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
     // Pages are static, so there is no request in which to create a nonce for Next.js and theme scripts.
     // React escapes everything visitors write, and no other script host is allowed.
-    "script-src": ["'self'", "'unsafe-inline'", ...(isDevelopment ? ["'unsafe-eval'"] : []), ...vercelToolbar],
+    "script-src": ["'self'", "'unsafe-inline'", ...developmentScripts, ...vercelToolbar],
     "style-src": ["'self'", "'unsafe-inline'", ...vercelToolbar],
     "font-src": ["'self'", ...vercelToolbar],
     "img-src": [
