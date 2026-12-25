@@ -1,10 +1,11 @@
 import { Artwork } from "@/components/music/artwork";
-import { load, Notice } from "@/components/music/section";
+import { load, NotCountedYet, Notice } from "@/components/music/section";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { Skeleton } from "@/components/skeleton";
 import { cn } from "@/lib/cn";
 import { spotifySearchUrl } from "@/lib/music/links";
-import { type Album, getTopAlbums } from "@/lib/music/listenbrainz";
+import { getCachedTopMusic } from "@/lib/music/cache";
+import type { Album } from "@/lib/music/listenbrainz";
 import type { Period } from "@/lib/music/periods";
 
 const LIMIT = 5;
@@ -39,9 +40,13 @@ function AlbumTile({ album, featured }: { album: Album; featured: boolean }) {
 }
 
 export async function TopAlbums({ period }: { period: Period }) {
-    const albums = await load("top albums", getTopAlbums(period, LIMIT));
+    const top = await load("top albums", getCachedTopMusic(period));
 
-    if (!albums) return <Notice>Albums can&apos;t be loaded right now. Please try again in a few minutes.</Notice>;
+    if (top === undefined)
+        return <Notice>Albums can&apos;t be loaded right now. Please try again in a few minutes.</Notice>;
+    if (top === null) return <NotCountedYet />;
+
+    const { albums } = top;
     if (albums.length === 0) return <Notice>Nothing here for this period yet. Try a longer one.</Notice>;
 
     return (

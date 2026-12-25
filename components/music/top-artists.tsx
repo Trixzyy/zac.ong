@@ -1,17 +1,21 @@
-import { load, Notice } from "@/components/music/section";
+import { load, NotCountedYet, Notice } from "@/components/music/section";
 import { Stagger, StaggerItem, StaggerList } from "@/components/motion";
 import { Skeleton } from "@/components/skeleton";
 import { spotifySearchUrl } from "@/lib/music/links";
-import { getTopArtists } from "@/lib/music/listenbrainz";
+import { getCachedTopMusic } from "@/lib/music/cache";
 import type { Period } from "@/lib/music/periods";
 
 const LIMIT = 5;
 const ROW = "flex items-center gap-4 border-b border-grey-200 py-3 last:border-b-0 dark:border-grey-800";
 
 export async function TopArtists({ period }: { period: Period }) {
-    const artists = await load("top artists", getTopArtists(period, LIMIT));
+    const top = await load("top artists", getCachedTopMusic(period));
 
-    if (!artists) return <Notice>Artists can&apos;t be loaded right now. Please try again in a few minutes.</Notice>;
+    if (top === undefined)
+        return <Notice>Artists can&apos;t be loaded right now. Please try again in a few minutes.</Notice>;
+    if (top === null) return <NotCountedYet />;
+
+    const { artists } = top;
     if (artists.length === 0) return <Notice>Nothing here for this period yet. Try a longer one.</Notice>;
 
     const mostPlays = Math.max(...artists.map((artist) => artist.plays), 1);
