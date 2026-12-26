@@ -6,8 +6,9 @@ import type { Client } from "@libsql/client";
 import { isAdmin } from "@/lib/auth/admin";
 import type { SessionUser } from "@/lib/auth/session";
 
-import { ENTRIES_PER_PAGE } from "./page-size";
 import type { Cursor, EntryInput } from "./schema";
+
+const ENTRIES_PER_PAGE = 20;
 
 /** What the browser is allowed to see. It never includes email addresses or user ids. */
 export interface GuestbookEntry {

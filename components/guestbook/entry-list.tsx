@@ -3,13 +3,13 @@
 import { Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState, useTransition } from "react";
+import { type ReactNode, type Ref, useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
 import { Button } from "@/components/button";
 import { deleteGuestbookEntry, loadMoreEntries } from "@/lib/actions/guestbook";
 import type { EntryPage, GuestbookEntry } from "@/lib/guestbook/entries";
-import { ENTRIES_PER_PAGE } from "@/lib/guestbook/page-size";
+import { createEntranceQueue, type EntranceQueue } from "@/lib/guestbook/entrance-queue";
 import { cardVariants } from "@/lib/motion";
 
 import { DeleteDialog } from "./delete-dialog";
@@ -33,6 +33,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
     const [deletedIds, setDeletedIds] = useState<ReadonlySet<string>>(new Set());
     const [confirmingId, setConfirmingId] = useState<string | null>(null);
     const [deleteButton, setDeleteButton] = useState<Element | null>(null);
+    const [entrances] = useState(createEntranceQueue);
     const [isLoading, startLoading] = useTransition();
     const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -91,16 +92,8 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
         <>
             <ul className="grid gap-6 sm:grid-cols-2">
                 <AnimatePresence mode="popLayout">
-                    {entries.map((entry, index) => (
-                        <motion.li
-                            key={entry.id}
-                            layout="position"
-                            variants={cardVariants}
-                            custom={index % ENTRIES_PER_PAGE}
-                            initial="hidden"
-                            animate="visible"
-                            exit={{ opacity: 0, transition: { duration: 0.2 } }}
-                        >
+                    {entries.map((entry) => (
+                        <Card key={entry.id} entrances={entrances}>
                             <Entry
                                 entry={entry}
                                 onDelete={(button) => {
@@ -108,7 +101,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
                                     setConfirmingId(entry.id);
                                 }}
                             />
-                        </motion.li>
+                        </Card>
                     ))}
                 </AnimatePresence>
             </ul>
@@ -131,11 +124,45 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
     );
 }
 
+/** Waits hidden until it is this card's turn to spring in. */
+function Card({
+    entrances,
+    ref,
+    children,
+}: {
+    entrances: EntranceQueue;
+    /** AnimatePresence uses this to lift a deleted card out of the layout. */
+    ref?: Ref<HTMLLIElement>;
+    children: ReactNode;
+}) {
+    const [entered, setEntered] = useState(false);
+    const content = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (content.current) return entrances.add(content.current, () => setEntered(true));
+    }, [entrances]);
+
+    return (
+        <motion.li
+            ref={ref}
+            layout="position"
+            variants={cardVariants}
+            initial="hidden"
+            animate={entered ? "visible" : "hidden"}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+        >
+            <div ref={content} className="h-full">
+                {children}
+            </div>
+        </motion.li>
+    );
+}
+
 function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: (button: Element) => void }) {
     const date = new Date(entry.createdAt * 1000);
 
     return (
-        <article className="flex h-full flex-col justify-between gap-4 rounded-xl border border-grey-200/60 p-6 dark:border-grey-800">
+        <article className="group/card flex h-full flex-col justify-between gap-4 rounded-xl border border-grey-200/60 p-6 transition-colors duration-300 hover:border-grey-300 dark:border-grey-800 dark:hover:border-grey-600">
             <p className="leading-relaxed break-words">{entry.message}</p>
 
             <div className="flex items-end justify-between gap-4">
@@ -163,7 +190,7 @@ function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: (button: 
                         alt={`Signature of ${entry.author}`}
                         width={180}
                         height={64}
-                        className="h-16 w-auto max-w-[60%] object-contain opacity-80 select-none dark:invert"
+                        className="h-16 w-auto max-w-[60%] object-contain opacity-80 transition-opacity duration-300 select-none group-hover/card:opacity-100 motion-safe:group-hover/card:animate-sign dark:invert"
                     />
                 )}
             </div>
