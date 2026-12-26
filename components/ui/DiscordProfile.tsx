@@ -4,6 +4,13 @@ import { useDiscordStatus } from "@/lib/hooks/use-discord-status";
 import Image from "next/image";
 import { motion, AnimatePresence } from "motion/react";
 
+const STATUS_LABELS = {
+    online: "online",
+    idle: "idle",
+    dnd: "do not disturb",
+    offline: "offline",
+};
+
 export default function DiscordProfile() {
     const { avatar, discordStatus, customStatus } = useDiscordStatus();
     const isLoaded = discordStatus !== null;
@@ -104,9 +111,9 @@ export default function DiscordProfile() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2 }}
-                        className="text-sm text-gray-600 dark:text-gray-400 capitalize"
+                        className="text-sm text-gray-600 dark:text-gray-400"
                     >
-                        {discordStatus?.discord_status || "Offline"}
+                        {STATUS_LABELS[discordStatus.discord_status] ?? STATUS_LABELS.offline}
                     </motion.p>
                 )}
             </AnimatePresence>
