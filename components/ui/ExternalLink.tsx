@@ -74,7 +74,8 @@ const SocialLink: React.FC<SocialLinkProps> = ({ href, name, icon }) => {
                         initial="hidden"
                         animate="show"
                         exit="exit"
-                        className="absolute -top-12 left-1/2 w-10 h-10 -translate-x-1/2 rotate-3 overflow-hidden rounded-lg shadow-md"
+                        // Motion centres and tilts it. Tailwind's own translate and rotate would add to that.
+                        className="absolute -top-12 left-1/2 w-10 h-10 overflow-hidden rounded-lg shadow-md"
                     >
                         <Image src={icon} width={64} height={64} alt={name} className="w-full h-full object-cover" />
                     </motion.div>
