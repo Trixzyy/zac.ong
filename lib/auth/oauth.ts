@@ -1,30 +1,40 @@
 import "server-only";
 
-import { Discord, generateState, GitHub } from "arctic";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getDb } from "@/lib/db";
 import { requireEnv } from "@/lib/env";
 import { fetchJson } from "@/lib/http";
-import { withTimeout } from "@/lib/with-timeout";
 
 import type { LoginError } from "./login-errors";
+import { generateState, OAuthClient } from "./oauth-client";
 import { consumeState, rememberState } from "./oauth-state";
 import { startSession } from "./session";
 import { EmailInUseError, type OAuthProfile, resolveDiscordUser, resolveGitHubUser } from "./users";
 
 const discordClient = () =>
-    new Discord(
-        requireEnv("DISCORD_CLIENT_ID"),
-        requireEnv("DISCORD_CLIENT_SECRET"),
-        process.env.DISCORD_REDIRECT_URI ||
+    new OAuthClient({
+        authorizationEndpoint: "https://discord.com/oauth2/authorize",
+        tokenEndpoint: "https://discord.com/api/oauth2/token",
+        clientId: requireEnv("DISCORD_CLIENT_ID"),
+        clientSecret: requireEnv("DISCORD_CLIENT_SECRET"),
+        redirectUri:
+            process.env.DISCORD_REDIRECT_URI ||
             (process.env.NODE_ENV === "production"
                 ? "https://zac.ong/login/discord/callback"
                 : "http://localhost:3000/login/discord/callback"),
-    );
+        scopes: ["identify", "email"],
+    });
 
-const githubClient = () => new GitHub(requireEnv("GITHUB_CLIENT_ID"), requireEnv("GITHUB_CLIENT_SECRET"), null);
+const githubClient = () =>
+    new OAuthClient({
+        authorizationEndpoint: "https://github.com/login/oauth/authorize",
+        tokenEndpoint: "https://github.com/login/oauth/access_token",
+        clientId: requireEnv("GITHUB_CLIENT_ID"),
+        clientSecret: requireEnv("GITHUB_CLIENT_SECRET"),
+        scopes: ["read:user", "user:email"],
+    });
 
 const discordUserSchema = z.object({
     id: z.string().regex(/^\d+$/),
@@ -60,14 +70,12 @@ async function fetchGitHubProfile(accessToken: string): Promise<OAuthProfile> {
 
 const providers = {
     discord: {
-        authorizationUrl: (state: string) => discordClient().createAuthorizationURL(state, null, ["identify", "email"]),
-        exchange: (code: string) => discordClient().validateAuthorizationCode(code, null),
+        client: discordClient,
         fetchProfile: fetchDiscordProfile,
         resolveUser: resolveDiscordUser,
     },
     github: {
-        authorizationUrl: (state: string) => githubClient().createAuthorizationURL(state, ["read:user", "user:email"]),
-        exchange: (code: string) => githubClient().validateAuthorizationCode(code),
+        client: githubClient,
         fetchProfile: fetchGitHubProfile,
         resolveUser: resolveGitHubUser,
     },
@@ -77,10 +85,10 @@ export type Provider = keyof typeof providers;
 
 export async function beginSignIn(provider: Provider): Promise<never> {
     const state = generateState();
-    const url = providers[provider].authorizationUrl(state);
+    const url = providers[provider].client().authorizationUrl(state);
 
     await rememberState(provider, state);
-    redirect(url.toString());
+    redirect(url);
 }
 
 export async function completeSignIn(provider: Provider, request: Request): Promise<never> {
@@ -93,10 +101,10 @@ export async function completeSignIn(provider: Provider, request: Request): Prom
         redirect(cancelled ? "/guestbook" : loginErrorPath("expired"));
     }
 
-    const { exchange, fetchProfile, resolveUser } = providers[provider];
+    const { client, fetchProfile, resolveUser } = providers[provider];
     try {
-        const tokens = await withTimeout(exchange(code));
-        const profile = await fetchProfile(tokens.accessToken());
+        const tokens = await client().exchangeCode(code);
+        const profile = await fetchProfile(tokens.access_token);
         await startSession(await resolveUser(getDb(), profile));
     } catch (error) {
         if (error instanceof UnverifiedEmailError) redirect(loginErrorPath("unverified"));
