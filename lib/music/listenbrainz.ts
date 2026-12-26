@@ -49,7 +49,15 @@ const listensSchema = z.object({
 });
 
 const playingNowSchema = z.object({
-    payload: z.object({ listens: z.array(z.object({ track_metadata: trackSchema })) }),
+    payload: z.object({
+        listens: z.array(
+            z.object({
+                track_metadata: trackSchema.extend({
+                    additional_info: z.object({ music_service: z.string().nullish() }).nullish(),
+                }),
+            }),
+        ),
+    }),
 });
 
 type ListenResponse = z.infer<typeof listensSchema>["payload"]["listens"][number];
@@ -70,6 +78,8 @@ export interface Song {
     name: string;
     artist: string;
     artwork: string | null;
+    /** The song's page on Spotify, when the details came from there. */
+    spotifyUrl?: string;
 }
 
 export interface Track extends Song {
@@ -189,9 +199,15 @@ export async function getRecentTracks(limit = 10): Promise<Track[]> {
         .map(({ listened_at, track_metadata }) => ({ ...toSong(track_metadata), playedAt: listened_at * 1000 }));
 }
 
+interface NowPlayingOptions {
+    /** Skips songs from ListenBrainz's own Spotify connection, which go on showing after the music is paused. */
+    ignoreSpotify?: boolean;
+}
+
 /** The song playing at this moment. Only scrobblers that write to ListenBrainz directly report one. */
-export async function getNowPlaying(): Promise<Song | null> {
+export async function getNowPlaying({ ignoreSpotify = false }: NowPlayingOptions = {}): Promise<Song | null> {
     const data = await request("/user/:user/playing-now", playingNowSchema);
-    const listen = data?.payload.listens[0];
-    return listen ? toSong(listen.track_metadata) : null;
+    const track = data?.payload.listens[0]?.track_metadata;
+    if (!track || (ignoreSpotify && track.additional_info?.music_service === "spotify.com")) return null;
+    return toSong(track);
 }

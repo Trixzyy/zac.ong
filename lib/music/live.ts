@@ -5,5 +5,6 @@ export const RECENT_TRACKS = 10;
 /** What /api/music/live returns. */
 export interface LiveMusic {
     nowPlaying: Song | null;
-    recent: Track[];
+    /** Null when the history can't be read right now. */
+    recent: Track[] | null;
 }

@@ -4,7 +4,7 @@ import { createContext, type ReactNode, useContext, useEffect, useState } from "
 
 import type { LiveMusic } from "@/lib/music/live";
 
-const POLL_MS = 20_000;
+const POLL_MS = 15_000;
 
 const LiveMusicContext = createContext<LiveMusic | null>(null);
 
@@ -22,7 +22,9 @@ export function LiveMusicProvider({ children }: { children: ReactNode }) {
             if (document.hidden) return;
             try {
                 const response = await fetch("/api/music/live", { signal: controller.signal });
-                if (response.ok) setMusic(await response.json());
+                if (!response.ok) return;
+                const latest: LiveMusic = await response.json();
+                setMusic((previous) => ({ ...latest, recent: latest.recent ?? previous?.recent ?? null }));
             } catch {
                 // Offline, or the page is closing. The next round tries again.
             }

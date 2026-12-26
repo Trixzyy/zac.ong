@@ -1,20 +1,22 @@
 import type { ReactNode } from "react";
 
 import { Artwork } from "@/components/music/artwork";
+import { SpotifyIcon } from "@/components/ui/SpotifyIcon";
 import { spotifySearchUrl } from "@/lib/music/links";
 
 interface TrackRowProps {
     name: string;
     artist: string;
     artwork: string | null;
+    spotifyUrl?: string;
     /** When it was played, or that it is playing now. */
     children: ReactNode;
 }
 
-export function TrackRow({ name, artist, artwork, children }: TrackRowProps) {
+export function TrackRow({ name, artist, artwork, spotifyUrl, children }: TrackRowProps) {
     return (
         <a
-            href={spotifySearchUrl(name, artist)}
+            href={spotifyUrl ?? spotifySearchUrl(name, artist)}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-4 py-3"
@@ -26,7 +28,11 @@ export function TrackRow({ name, artist, artwork, children }: TrackRowProps) {
                 </span>
                 <span className="block truncate text-sm text-grey-500 dark:text-grey-300">{artist}</span>
             </span>
-            <span className="shrink-0 text-sm text-grey-500 dark:text-grey-300">{children}</span>
+            <span className="flex shrink-0 items-center gap-3 text-sm text-grey-500 dark:text-grey-300">
+                {children}
+                {/* Spotify asks for its logo beside details that come from it. */}
+                {spotifyUrl && <SpotifyIcon />}
+            </span>
         </a>
     );
 }

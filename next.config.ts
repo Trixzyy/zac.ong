@@ -19,6 +19,7 @@ const nextConfig: NextConfig = {
         remotePatterns: [
             { protocol: "https", hostname: "cdn.discordapp.com" },
             { protocol: "https", hostname: "coverartarchive.org", pathname: "/release/**" },
+            { protocol: "https", hostname: "i.scdn.co", pathname: "/image/**" },
         ],
     },
 };

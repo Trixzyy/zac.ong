@@ -35,3 +35,10 @@ CREATE TABLE IF NOT EXISTS rate_limit (
     window INTEGER NOT NULL,
     count INTEGER NOT NULL
 );
+
+-- The site owner's own accounts on other services. Also created on first use by lib/music/spotify-token.ts.
+CREATE TABLE IF NOT EXISTS owner_connection (
+    service TEXT NOT NULL PRIMARY KEY,
+    refresh_token TEXT NOT NULL,
+    connected_at INTEGER NOT NULL
+);

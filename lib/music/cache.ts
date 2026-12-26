@@ -3,7 +3,8 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { cache } from "react";
 
-import { getRecentTracks, getTopMusic } from "@/lib/music/listenbrainz";
+import { getTopMusic } from "@/lib/music/listenbrainz";
+import { getRecentTracks } from "@/lib/music/now";
 
 /*
  * Visitors get the cached copy at once, and a refresh happens behind it. When ListenBrainz is down the refresh

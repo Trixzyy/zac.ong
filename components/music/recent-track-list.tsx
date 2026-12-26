@@ -21,7 +21,12 @@ export function RecentTrackList({ initial }: { initial: Track[] }) {
                             key={`${track.playedAt}-${track.name}`}
                             className="border-b border-grey-200 last:border-b-0 dark:border-grey-800"
                         >
-                            <TrackRow name={track.name} artist={track.artist} artwork={track.artwork}>
+                            <TrackRow
+                                name={track.name}
+                                artist={track.artist}
+                                artwork={track.artwork}
+                                spotifyUrl={track.spotifyUrl}
+                            >
                                 {/* A minute can pass between the server's render and the browser's. */}
                                 <time dateTime={playedAt.toISOString()} suppressHydrationWarning>
                                     {relativeTime(playedAt)}
