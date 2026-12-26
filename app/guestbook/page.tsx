@@ -1,10 +1,9 @@
 import { Button } from "@/components/button";
 import { EntryList } from "@/components/guestbook/entry-list";
 import { SignDialog } from "@/components/guestbook/sign-dialog";
-import { Link } from "@/components/link";
-import { Stagger, StaggerItem } from "@/components/motion";
+import { Stagger } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
-import { DiscordIcon } from "@/components/ui/DiscordIcon";
+import { SignInButtons } from "@/components/sign-in-buttons";
 import { SignOutIcon } from "@/components/ui/SignoutIcon";
 import { signOut } from "@/lib/actions/sign-out";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -33,18 +32,7 @@ export default async function GuestbookPage() {
             </form>
         </div>
     ) : (
-        <div className="flex flex-col gap-1.5">
-            <Button href="/login/discord">
-                <DiscordIcon />
-                <span className="whitespace-nowrap">Sign in with Discord</span>
-            </Button>
-            <Link
-                href="/login/github"
-                className="text-center text-sm text-grey-500 underline-offset-2 hover:underline dark:text-grey-300"
-            >
-                or use GitHub
-            </Link>
-        </div>
+        <SignInButtons />
     );
 
     return (
@@ -52,9 +40,10 @@ export default async function GuestbookPage() {
             <PageHeader title="Guestbook" actions={actions}>
                 Leave your mark, share your thoughts.
             </PageHeader>
-            <StaggerItem className="mt-10">
+            {/* The entries come in one at a time by themselves. */}
+            <div className="mt-10">
                 <EntryList {...page} />
-            </StaggerItem>
+            </div>
         </Stagger>
     );
 }
