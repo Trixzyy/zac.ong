@@ -6,7 +6,7 @@ Built with [Next.js](https://nextjs.org) (App Router), [Tailwind CSS](https://ta
 
 ## Running locally
 
-You need [Bun](https://bun.sh) and Node.js 22 or newer.
+You need [Bun](https://bun.sh) and Node.js 26.
 
 ```bash
 git clone https://github.com/Trixzyy/zac.ong.git
