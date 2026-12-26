@@ -59,6 +59,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
     return (
         <html
             lang="en-GB"
+            // Lets Next.js jump straight to the top on a new page, while links within a page scroll smoothly.
+            data-scroll-behavior="smooth"
             // The theme script sets a class on this element before React loads.
             suppressHydrationWarning
             className={`${kaisei.variable} ${newsreader.variable} ${newsreaderRegular.variable} ${GeistSans.variable} ${GeistMono.variable}`}
