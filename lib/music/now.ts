@@ -1,7 +1,8 @@
 import "server-only";
 
+import { withSpotifyCovers } from "@/lib/music/artwork";
 import * as listenBrainz from "@/lib/music/listenbrainz";
-import type { Track } from "@/lib/music/listenbrainz";
+import type { Song, Track } from "@/lib/music/listenbrainz";
 import type { LiveMusic } from "@/lib/music/live";
 import { getSpotifyMusic, type SpotifyMusic } from "@/lib/music/spotify";
 
@@ -37,9 +38,11 @@ const tryGetSpotifyMusic = (): Promise<SpotifyMusic | null> =>
         return null;
     });
 
+const withCovers = <T extends Song>(songs: T[]) => withSpotifyCovers(songs, ({ album }) => album, "small");
+
 export async function getRecentTracks(limit: number): Promise<Track[]> {
     const [spotify, history] = await Promise.all([tryGetSpotifyMusic(), listenBrainz.getRecentTracks(limit)]);
-    return mergeRecent(history, spotify?.recent ?? [], limit);
+    return withCovers(mergeRecent(history, spotify?.recent ?? [], limit));
 }
 
 /** Throws only when there is nothing to show from either service. */
@@ -61,5 +64,9 @@ export async function getLiveMusic(limit: number): Promise<LiveMusic> {
             return null;
         }));
 
-    return { nowPlaying, recent: history && mergeRecent(history, spotify?.recent ?? [], limit) };
+    const [songs, recent] = await Promise.all([
+        withCovers(nowPlaying ? [nowPlaying] : []),
+        history && withCovers(mergeRecent(history, spotify?.recent ?? [], limit)),
+    ]);
+    return { nowPlaying: songs[0] ?? null, recent };
 }

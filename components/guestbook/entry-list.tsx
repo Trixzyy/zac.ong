@@ -9,7 +9,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/button";
 import { deleteGuestbookEntry, loadMoreEntries } from "@/lib/actions/guestbook";
 import type { EntryPage, GuestbookEntry } from "@/lib/guestbook/entries";
-import { containerVariants, itemVariants } from "@/lib/motion";
+import { ENTRIES_PER_PAGE } from "@/lib/guestbook/page-size";
+import { cardVariants } from "@/lib/motion";
 
 import { DeleteDialog } from "./delete-dialog";
 
@@ -87,13 +88,14 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
 
     return (
         <>
-            <motion.ul variants={containerVariants} className="grid gap-6 sm:grid-cols-2">
+            <ul className="grid gap-6 sm:grid-cols-2">
                 <AnimatePresence mode="popLayout">
-                    {entries.map((entry) => (
+                    {entries.map((entry, index) => (
                         <motion.li
                             key={entry.id}
                             layout="position"
-                            variants={itemVariants}
+                            variants={cardVariants}
+                            custom={index % ENTRIES_PER_PAGE}
                             initial="hidden"
                             animate="visible"
                             exit={{ opacity: 0, transition: { duration: 0.2 } }}
@@ -102,7 +104,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
                         </motion.li>
                     ))}
                 </AnimatePresence>
-            </motion.ul>
+            </ul>
 
             {cursor && (
                 <div ref={loadMoreRef} className="mt-10 flex justify-center">

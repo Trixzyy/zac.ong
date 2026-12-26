@@ -7,6 +7,7 @@ import { createTestDb, type TestDb } from "./database";
 
 let db: TestDb;
 vi.mock("@/lib/db", () => ({ getDb: () => db }));
+vi.mock("next/cache", () => ({ unstable_cache: (load: () => unknown) => load }));
 
 const fetchMock = vi.fn<typeof fetch>();
 
@@ -60,6 +61,7 @@ function serve(answers: Record<string, Answer>) {
         "/recently-played": json({ items: [] }),
         "/playing-now": json({ payload: { listens: [] } }),
         "/listens": json({ payload: { listens: [] } }),
+        "/search": json({ albums: { items: [] } }),
         ...answers,
     };
     fetchMock.mockImplementation(async (input) => {
@@ -153,6 +155,61 @@ describe("live music", () => {
 
         serve({ "/currently-playing": down, "/playing-now": down, "/listens": down });
         await expect(getLiveMusic(10)).rejects.toThrow();
+    });
+});
+
+describe("covers", () => {
+    const images = [640, 300, 64].map((width) => ({ url: `https://i.scdn.co/image/${width}`, width }));
+    const album = (name: string, artist: string) => ({ name, artists: [{ name: artist }], images });
+    const listens = (...tracks: object[]) =>
+        json({
+            payload: {
+                listens: tracks.map((track, index) => ({
+                    listened_at: NOW / 1000 - index * 300,
+                    track_metadata: { track_name: `Song ${index}`, artist_name: "Beyoncé", ...track },
+                })),
+            },
+        });
+    const covers = async () => (await getLiveMusic(10)).recent?.map((track) => track.artwork);
+    const requested = (part: string) => fetchMock.mock.calls.filter(([input]) => String(input).includes(part)).length;
+
+    it("come from Spotify, with one search for songs from the same album", async () => {
+        await connect();
+        serve({
+            "/listens": listens({ release_name: "Album (Deluxe)" }, { release_name: "Album (Deluxe)" }),
+            "/search": json({ albums: { items: [null, album("Album II", "Beyonce"), album("Album", "Beyonce")] } }),
+        });
+        expect(await covers()).toEqual(Array(2).fill("https://i.scdn.co/image/300"));
+        expect(requested("/search")).toBe(1);
+    });
+
+    it("are read directly when ListenBrainz knows the album on Spotify", async () => {
+        await connect();
+        const info = { spotify_album_id: "https://open.spotify.com/album/abc123" };
+        serve({ "/listens": listens({ release_name: "A", additional_info: info }), "/abc123": json({ images }) });
+        expect(await covers()).toEqual(["https://i.scdn.co/image/300"]);
+        expect(requested("/search")).toBe(0);
+    });
+
+    it("never belong to another album or artist", async () => {
+        await connect();
+        serve({
+            "/listens": listens({ release_name: "Album" }),
+            "/search": json({ albums: { items: [album("Album", "Someone"), album("Albumen", "Beyoncé")] } }),
+        });
+        expect(await covers()).toEqual([null]);
+    });
+
+    it("leave the old cover when Spotify asks to slow down, and stop asking", async () => {
+        await connect();
+        const mapping = { caa_id: 1, caa_release_mbid: "id" };
+        serve({
+            "/listens": listens({ release_name: "Album", mbid_mapping: mapping }),
+            "/search": () => new Response(null, { status: 429, headers: { "Retry-After": "60" } }),
+        });
+        expect(await covers()).toEqual(["https://coverartarchive.org/release/id/1-250.jpg"]);
+        await covers();
+        expect(requested("/search")).toBe(1);
     });
 });
 
