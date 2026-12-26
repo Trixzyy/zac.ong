@@ -5,13 +5,14 @@ import { Dialog, DialogActions, DialogDescription, DialogTitle } from "@/compone
 
 interface DeleteDialogProps {
     open: boolean;
+    openedFrom: Element | null;
     onCancel: () => void;
     onConfirm: () => void;
 }
 
-export function DeleteDialog({ open, onCancel, onConfirm }: DeleteDialogProps) {
+export function DeleteDialog({ open, openedFrom, onCancel, onConfirm }: DeleteDialogProps) {
     return (
-        <Dialog open={open} onClose={onCancel} size="sm">
+        <Dialog open={open} onClose={onCancel} openedFrom={openedFrom} size="sm">
             <DialogTitle>Delete this entry?</DialogTitle>
             <DialogDescription>It will be removed from the guestbook for good.</DialogDescription>
             <DialogActions>
