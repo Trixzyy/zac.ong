@@ -17,3 +17,14 @@ export const itemVariants = {
 
 /** Quick, with a slight overshoot, for things that move because of a tap. `--spring` in globals.css matches it. */
 export const spring = { type: "spring", bounce: 0.2, visualDuration: 0.35 } satisfies Transition;
+
+/** The guestbook's own entrance: cards spring up one by one. `custom` is the card's place in its batch. */
+export const cardVariants = {
+    hidden: { opacity: 0, y: 20, scale: 0.95 },
+    visible: (place: number) => ({
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        transition: { type: "spring", stiffness: 100, damping: 12, delay: place * 0.15 },
+    }),
+} satisfies Variants;

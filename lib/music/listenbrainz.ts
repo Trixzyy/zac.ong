@@ -35,6 +35,9 @@ const trackSchema = z.object({
     track_name: z.string(),
     artist_name: z.string(),
     release_name: z.string().nullish(),
+    additional_info: z
+        .object({ music_service: z.string().nullish(), spotify_album_id: z.string().nullish() })
+        .nullish(),
     mbid_mapping: z
         .object({
             ...coverArt,
@@ -49,15 +52,7 @@ const listensSchema = z.object({
 });
 
 const playingNowSchema = z.object({
-    payload: z.object({
-        listens: z.array(
-            z.object({
-                track_metadata: trackSchema.extend({
-                    additional_info: z.object({ music_service: z.string().nullish() }).nullish(),
-                }),
-            }),
-        ),
-    }),
+    payload: z.object({ listens: z.array(z.object({ track_metadata: trackSchema })) }),
 });
 
 type ListenResponse = z.infer<typeof listensSchema>["payload"]["listens"][number];
@@ -80,6 +75,8 @@ export interface Song {
     artwork: string | null;
     /** The song's page on Spotify, when the details came from there. */
     spotifyUrl?: string;
+    album?: string;
+    spotifyAlbumId?: string;
 }
 
 export interface Track extends Song {
@@ -189,6 +186,9 @@ const toSong = (track: z.infer<typeof trackSchema>): Song => ({
     name: track.track_name,
     artist: track.artist_name,
     artwork: artworkUrl(track.mbid_mapping),
+    album: track.release_name ?? undefined,
+    // ListenBrainz stores the album's address, which ends with the id.
+    spotifyAlbumId: /\/album\/(\w+)$/.exec(track.additional_info?.spotify_album_id ?? "")?.[1],
 });
 
 export async function getRecentTracks(limit = 10): Promise<Track[]> {

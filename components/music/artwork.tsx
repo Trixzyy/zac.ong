@@ -9,11 +9,13 @@ import { cn } from "@/lib/cn";
 interface ArtworkProps {
     src: string | null;
     sizes: string;
+    /** For covers that are visible when the page opens. */
+    eager?: boolean;
     className?: string;
 }
 
 /** Decorative, because the names always sit beside or over it. A missing or broken cover shows a music note. */
-export function Artwork({ src, sizes, className }: ArtworkProps) {
+export function Artwork({ src, sizes, eager = false, className }: ArtworkProps) {
     const [status, setStatus] = useState<"loading" | "loaded" | "failed">("loading");
 
     return (
@@ -28,9 +30,10 @@ export function Artwork({ src, sizes, className }: ArtworkProps) {
                     src={src}
                     alt=""
                     fill
-                    // The Cover Art Archive already serves resized files.
+                    // Both services already serve resized files.
                     unoptimized
                     sizes={sizes}
+                    loading={eager ? "eager" : "lazy"}
                     // A cached image can finish before React attaches onLoad.
                     ref={(image) => {
                         if (image?.complete && image.naturalWidth > 0) setStatus("loaded");

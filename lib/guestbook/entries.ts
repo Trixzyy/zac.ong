@@ -6,9 +6,8 @@ import type { Client } from "@libsql/client";
 import { isAdmin } from "@/lib/auth/admin";
 import type { SessionUser } from "@/lib/auth/session";
 
+import { ENTRIES_PER_PAGE } from "./page-size";
 import type { Cursor, EntryInput } from "./schema";
-
-const PAGE_SIZE = 20;
 
 /** What the browser is allowed to see. It never includes email addresses or user ids. */
 export interface GuestbookEntry {
@@ -33,11 +32,11 @@ export async function listEntries(db: Client, viewer: SessionUser | null, cursor
               WHERE ? IS NULL OR (post.created_at, post.id) < (?, ?)
               ORDER BY post.created_at DESC, post.id DESC
               LIMIT ?`,
-        args: [cursor?.id ?? null, cursor?.createdAt ?? null, cursor?.id ?? null, PAGE_SIZE + 1],
+        args: [cursor?.id ?? null, cursor?.createdAt ?? null, cursor?.id ?? null, ENTRIES_PER_PAGE + 1],
     });
 
     const admin = isAdmin(viewer);
-    const entries = rows.slice(0, PAGE_SIZE).map((row) => ({
+    const entries = rows.slice(0, ENTRIES_PER_PAGE).map((row) => ({
         id: String(row.id),
         message: String(row.message),
         createdAt: Number(row.created_at),
@@ -49,7 +48,7 @@ export async function listEntries(db: Client, viewer: SessionUser | null, cursor
 
     return {
         entries,
-        nextCursor: rows.length > PAGE_SIZE && last ? { createdAt: last.createdAt, id: last.id } : null,
+        nextCursor: rows.length > ENTRIES_PER_PAGE && last ? { createdAt: last.createdAt, id: last.id } : null,
     };
 }
 

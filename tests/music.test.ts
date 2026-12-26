@@ -147,6 +147,7 @@ describe("ListenBrainz", () => {
         const tracks = await getRecentTracks();
         expect(tracks[0]).toEqual({
             name: "Song",
+            album: "Album",
             artist: "Artist",
             artwork: "https://coverartarchive.org/release/abc/1-250.jpg",
             playedAt: Date.parse("2026-02-18T11:28:29Z"),
@@ -157,7 +158,7 @@ describe("ListenBrainz", () => {
     it("reads the song playing now, if any", async () => {
         const { track_metadata } = listen("2026-02-18T11:20:00Z");
         serve(noStatistics, () => [{ playing_now: true, track_metadata }]);
-        expect(await getNowPlaying()).toEqual({ name: "Song", artist: "Artist", artwork: null });
+        expect(await getNowPlaying()).toEqual({ name: "Song", artist: "Artist", artwork: null, album: "Album" });
         serve(noStatistics);
         expect(await getNowPlaying()).toBeNull();
     });

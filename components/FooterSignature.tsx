@@ -47,7 +47,7 @@ export function FooterSignature() {
 
             {/* Hover text */}
             <span
-                className={`absolute inset-x-0 flex items-center justify-center text-xs tracking-wide uppercase transition-all duration-300 ${
+                className={`absolute right-0 flex min-w-full whitespace-nowrap items-center justify-center text-xs tracking-wide uppercase transition-all duration-300 ${
                     hoverMessage ? "opacity-100 translate-y-0" : "opacity-0 translate-y-1"
                 }`}
             >

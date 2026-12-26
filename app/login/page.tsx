@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { Button } from "@/components/button";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { PageHeader } from "@/components/page-header";
-import { DiscordIcon } from "@/components/ui/DiscordIcon";
+import { SignInButtons } from "@/components/sign-in-buttons";
 import { loginErrorMessage } from "@/lib/auth/login-errors";
 import { getCurrentUser } from "@/lib/auth/session";
 
@@ -27,13 +26,7 @@ export default async function LoginPage({ searchParams }: LoginPageProps) {
                         {error}
                     </p>
                 )}
-                <div className="flex flex-wrap gap-4">
-                    <Button href="/login/discord">
-                        <DiscordIcon />
-                        Sign in with Discord
-                    </Button>
-                    <Button href="/login/github">Sign in with GitHub</Button>
-                </div>
+                <SignInButtons />
             </StaggerItem>
         </Stagger>
     );

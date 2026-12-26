@@ -35,6 +35,7 @@ export function NowPlaying() {
                                     artist={song.artist}
                                     artwork={song.artwork}
                                     spotifyUrl={song.spotifyUrl}
+                                    showSource
                                 >
                                     <span className="flex items-center gap-2">
                                         <span aria-hidden className="size-2 rounded-full bg-green-500" />
