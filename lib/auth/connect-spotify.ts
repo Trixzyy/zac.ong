@@ -1,10 +1,10 @@
 import "server-only";
 
-import { generateState } from "arctic";
 import { notFound, redirect } from "next/navigation";
 
 import { isAdmin } from "@/lib/auth/admin";
 import type { LoginError } from "@/lib/auth/login-errors";
+import { generateState } from "@/lib/auth/oauth-client";
 import { consumeState, rememberState } from "@/lib/auth/oauth-state";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getDb } from "@/lib/db";
@@ -24,7 +24,7 @@ export async function beginSpotifyConnection(): Promise<never> {
     await requireAdmin();
     const state = generateState();
     await rememberState(PROVIDER, state);
-    redirect(spotifyAuthorizationUrl(state).toString());
+    redirect(spotifyAuthorizationUrl(state));
 }
 
 export async function completeSpotifyConnection(request: Request): Promise<never> {
