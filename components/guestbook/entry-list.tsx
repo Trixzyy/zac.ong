@@ -32,6 +32,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
     const [cursor, setCursor] = useState(nextCursor);
     const [deletedIds, setDeletedIds] = useState<ReadonlySet<string>>(new Set());
     const [confirmingId, setConfirmingId] = useState<string | null>(null);
+    const [deleteButton, setDeleteButton] = useState<Element | null>(null);
     const [isLoading, startLoading] = useTransition();
     const loadMoreRef = useRef<HTMLDivElement>(null);
 
@@ -100,7 +101,13 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
                             animate="visible"
                             exit={{ opacity: 0, transition: { duration: 0.2 } }}
                         >
-                            <Entry entry={entry} onDelete={() => setConfirmingId(entry.id)} />
+                            <Entry
+                                entry={entry}
+                                onDelete={(button) => {
+                                    setDeleteButton(button);
+                                    setConfirmingId(entry.id);
+                                }}
+                            />
                         </motion.li>
                     ))}
                 </AnimatePresence>
@@ -116,6 +123,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
 
             <DeleteDialog
                 open={confirmingId !== null}
+                openedFrom={deleteButton}
                 onCancel={() => setConfirmingId(null)}
                 onConfirm={confirmDelete}
             />
@@ -123,7 +131,7 @@ export function EntryList({ entries: latest, nextCursor }: EntryPage) {
     );
 }
 
-function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: () => void }) {
+function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: (button: Element) => void }) {
     const date = new Date(entry.createdAt * 1000);
 
     return (
@@ -139,7 +147,7 @@ function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: () => voi
                     {entry.canDelete && (
                         <button
                             type="button"
-                            onClick={onDelete}
+                            onClick={(event) => onDelete(event.currentTarget)}
                             aria-label={`Delete the entry by ${entry.author}`}
                             className="mt-2 flex items-center gap-1 text-grey-500 transition-colors duration-300 hover:text-red-600 dark:text-grey-300 dark:hover:text-red-400"
                         >

@@ -15,6 +15,7 @@ export function SignDialog({ maxLength }: { maxLength: number }) {
     const [signature, setSignature] = useState("");
     const [error, setError] = useState<string | null>(null);
     const [isPending, startTransition] = useTransition();
+    const [button, setButton] = useState<HTMLElement | null>(null);
 
     const open = () => {
         setSignature("");
@@ -45,10 +46,10 @@ export function SignDialog({ maxLength }: { maxLength: number }) {
 
     return (
         <>
-            <Button type="button" onClick={open}>
+            <Button ref={setButton} type="button" onClick={open}>
                 Sign guestbook
             </Button>
-            <Dialog open={isOpen} onClose={setIsOpen}>
+            <Dialog open={isOpen} onClose={setIsOpen} openedFrom={button}>
                 <form onSubmit={handleSubmit}>
                     <DialogTitle>Sign my guestbook</DialogTitle>
                     <DialogBody className="space-y-4">

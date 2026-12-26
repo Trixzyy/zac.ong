@@ -19,6 +19,9 @@ const styles = {
         // Disabled
         "data-disabled:opacity-50",
 
+        // Press: gives slightly under the finger, then springs back
+        "[transition:scale_var(--spring)] data-active:scale-97 data-active:[transition:scale_100ms_ease-out] motion-reduce:data-active:scale-100",
+
         // Icon
         "*:data-[slot=icon]:-mx-0.5 *:data-[slot=icon]:my-0.5 *:data-[slot=icon]:size-5 *:data-[slot=icon]:shrink-0 *:data-[slot=icon]:text-(--btn-icon) sm:*:data-[slot=icon]:my-1 sm:*:data-[slot=icon]:size-4 forced-colors:[--btn-icon:ButtonText] forced-colors:data-hover:[--btn-icon:ButtonText]",
     ],

@@ -20,21 +20,30 @@ export function NowPlaying() {
                     transition={{ duration: 0.3 }}
                     className="overflow-hidden"
                 >
-                    <div className="mt-6 rounded-md border border-grey-200 px-3 dark:border-grey-700">
-                        {/* A new key per song resets the artwork's loading state. */}
-                        <TrackRow
-                            key={`${song.name}-${song.artist}`}
-                            name={song.name}
-                            artist={song.artist}
-                            artwork={song.artwork}
-                            spotifyUrl={song.spotifyUrl}
-                            showSource
-                        >
-                            <span className="flex items-center gap-2">
-                                <span aria-hidden className="size-2 rounded-full bg-green-500" />
-                                Listening now
-                            </span>
-                        </TrackRow>
+                    <div className="relative mt-6 rounded-md border border-grey-200 px-3 dark:border-grey-700">
+                        <AnimatePresence initial={false} mode="popLayout">
+                            {/* A new key per song cross-fades to it and resets the artwork's loading state. */}
+                            <motion.div
+                                key={`${song.name}-${song.artist}`}
+                                initial={{ opacity: 0, filter: "blur(4px)" }}
+                                animate={{ opacity: 1, filter: "blur(0px)" }}
+                                exit={{ opacity: 0, filter: "blur(4px)" }}
+                                transition={{ duration: 0.4 }}
+                            >
+                                <TrackRow
+                                    name={song.name}
+                                    artist={song.artist}
+                                    artwork={song.artwork}
+                                    spotifyUrl={song.spotifyUrl}
+                                    showSource
+                                >
+                                    <span className="flex items-center gap-2">
+                                        <span aria-hidden className="size-2 rounded-full bg-green-500" />
+                                        Listening now
+                                    </span>
+                                </TrackRow>
+                            </motion.div>
+                        </AnimatePresence>
                     </div>
                 </motion.section>
             )}

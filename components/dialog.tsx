@@ -9,7 +9,7 @@ import {
 } from "@headlessui/react";
 import clsx from "clsx";
 import type React from "react";
-import { Fragment } from "react";
+import { Fragment, useCallback } from "react";
 import { Text } from "./text";
 
 const sizes = {
@@ -24,23 +24,45 @@ const sizes = {
     "5xl": "sm:max-w-5xl",
 };
 
+/** Makes the panel grow out of the control that opened it, and shrink back into it. */
+function useGrowFrom(control: Element | null) {
+    return useCallback(
+        (panel: HTMLElement | null) => {
+            if (!panel || !control?.isConnected) return;
+            const { left, top, width, height } = control.getBoundingClientRect();
+            // The panel's offsets ignore its own scale, and its parent fills the window.
+            panel.style.transformOrigin = `${left + width / 2 - panel.offsetLeft}px ${top + height / 2 - panel.offsetTop}px`;
+        },
+        [control],
+    );
+}
+
 export function Dialog({
     open,
     onClose,
+    openedFrom,
     size = "lg",
     className,
     children,
     ...props
-}: { size?: keyof typeof sizes; children: React.ReactNode } & HeadlessDialogProps) {
+}: {
+    /** The button that opened the dialog. */
+    openedFrom: Element | null;
+    size?: keyof typeof sizes;
+    children: React.ReactNode;
+} & HeadlessDialogProps) {
+    const panelRef = useGrowFrom(openedFrom);
+
     return (
         <HeadlessTransition appear as={Fragment} show={open} {...props}>
-            <HeadlessDialog onClose={onClose}>
+            {/* Above the fixed footer, which would otherwise cover the buttons on a phone. */}
+            <HeadlessDialog onClose={onClose} className="relative z-1001">
                 <HeadlessTransitionChild
                     as={Fragment}
-                    enter="ease-out duration-100"
+                    enter="ease-out duration-200"
                     enterFrom="opacity-0"
                     enterTo="opacity-100"
-                    leave="ease-in duration-100"
+                    leave="ease-in duration-200"
                     leaveFrom="opacity-100"
                     leaveTo="opacity-0"
                 >
@@ -51,14 +73,15 @@ export function Dialog({
                     <div className="grid min-h-full grid-rows-[1fr_auto] justify-items-center sm:grid-rows-[1fr_auto_3fr] sm:p-4">
                         <HeadlessTransitionChild
                             as={Fragment}
-                            enter="ease-out duration-100"
-                            enterFrom="opacity-0 translate-y-12 sm:translate-y-0 sm:scale-95"
-                            enterTo="opacity-100 translate-y-0 sm:scale-100"
-                            leave="ease-in duration-100"
-                            leaveFrom="opacity-100 translate-y-0"
-                            leaveTo="opacity-0 translate-y-12 sm:translate-y-0"
+                            enter="[transition:scale_var(--spring),opacity_150ms_ease-out]"
+                            enterFrom="opacity-0 scale-20 motion-reduce:scale-100"
+                            enterTo="opacity-100 scale-100"
+                            leave="[transition:scale_200ms_ease-in,opacity_200ms_ease-in]"
+                            leaveFrom="opacity-100 scale-100"
+                            leaveTo="opacity-0 scale-20 motion-reduce:scale-100"
                         >
                             <HeadlessDialogPanel
+                                ref={panelRef}
                                 className={clsx(
                                     className,
                                     sizes[size],
