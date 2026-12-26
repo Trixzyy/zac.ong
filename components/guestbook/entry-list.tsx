@@ -2,7 +2,6 @@
 
 import { Trash2 } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
-import Image from "next/image";
 import { type ReactNode, type Ref, useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { toast } from "sonner";
 
@@ -13,6 +12,7 @@ import { createEntranceQueue, type EntranceQueue } from "@/lib/guestbook/entranc
 import { cardVariants } from "@/lib/motion";
 
 import { DeleteDialog } from "./delete-dialog";
+import { Signature } from "./signature";
 
 const dateFormat = new Intl.DateTimeFormat("en-GB", {
     year: "numeric",
@@ -162,7 +162,7 @@ function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: (button: 
     const date = new Date(entry.createdAt * 1000);
 
     return (
-        <article className="group/card flex h-full flex-col justify-between gap-4 rounded-xl border border-grey-200/60 p-6 transition-colors duration-300 hover:border-grey-300 dark:border-grey-800 dark:hover:border-grey-600">
+        <article className="flex h-full flex-col justify-between gap-4 rounded-xl border border-grey-200/60 p-6 dark:border-grey-800">
             <p className="leading-relaxed break-words">{entry.message}</p>
 
             <div className="flex items-end justify-between gap-4">
@@ -183,16 +183,7 @@ function Entry({ entry, onDelete }: { entry: GuestbookEntry; onDelete: (button: 
                         </button>
                     )}
                 </div>
-                {entry.hasSignature && (
-                    <Image
-                        unoptimized
-                        src={`/guestbook/signatures/${entry.id}`}
-                        alt={`Signature of ${entry.author}`}
-                        width={180}
-                        height={64}
-                        className="h-16 w-auto max-w-[60%] object-contain opacity-80 transition-opacity duration-300 select-none group-hover/card:opacity-100 motion-safe:group-hover/card:animate-sign dark:invert"
-                    />
-                )}
+                {entry.hasSignature && <Signature src={`/guestbook/signatures/${entry.id}`} author={entry.author} />}
             </div>
         </article>
     );
