@@ -1,3 +1,5 @@
+import { preconnect } from "react-dom";
+
 import { LiveMusicProvider } from "@/components/music/live-music";
 import { NowPlaying } from "@/components/music/now-playing";
 import { PeriodNav } from "@/components/music/period-nav";
@@ -20,6 +22,7 @@ interface PageProps {
 }
 
 export default async function MusicPage({ searchParams }: PageProps) {
+    preconnect("https://i.scdn.co");
     const period = parsePeriod((await searchParams).period);
 
     return (
@@ -45,6 +48,9 @@ export default async function MusicPage({ searchParams }: PageProps) {
                         <Section title="Recent tracks" skeleton={<RecentTracksSkeleton />}>
                             <RecentTracks />
                         </Section>
+                        <p className="mt-6 text-xs text-grey-500 dark:text-grey-300">
+                            Covers from Spotify and the Cover Art Archive.
+                        </p>
                     </StaggerItem>
                 </LiveMusicProvider>
             ) : (

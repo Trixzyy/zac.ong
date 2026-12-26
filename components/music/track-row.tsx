@@ -9,11 +9,12 @@ interface TrackRowProps {
     artist: string;
     artwork: string | null;
     spotifyUrl?: string;
+    showSource?: boolean;
     /** When it was played, or that it is playing now. */
     children: ReactNode;
 }
 
-export function TrackRow({ name, artist, artwork, spotifyUrl, children }: TrackRowProps) {
+export function TrackRow({ name, artist, artwork, spotifyUrl, showSource = false, children }: TrackRowProps) {
     return (
         <a
             href={spotifyUrl ?? spotifySearchUrl(name, artist)}
@@ -30,8 +31,7 @@ export function TrackRow({ name, artist, artwork, spotifyUrl, children }: TrackR
             </span>
             <span className="flex shrink-0 items-center gap-3 text-sm text-grey-500 dark:text-grey-300">
                 {children}
-                {/* Spotify asks for its logo beside details that come from it. */}
-                {spotifyUrl && <SpotifyIcon />}
+                {showSource && spotifyUrl && <SpotifyIcon />}
             </span>
         </a>
     );

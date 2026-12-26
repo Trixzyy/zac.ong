@@ -25,6 +25,7 @@ function AlbumTile({ album, featured }: { album: Album; featured: boolean }) {
             <Artwork
                 src={album.artwork}
                 sizes={featured ? "(max-width: 768px) 100vw, 340px" : "(max-width: 768px) 50vw, 170px"}
+                eager
                 className="size-full transition-transform duration-300 group-hover:scale-105"
             />
             <span aria-hidden className="absolute inset-0 bg-linear-to-t from-black/80 via-black/30 to-transparent" />
