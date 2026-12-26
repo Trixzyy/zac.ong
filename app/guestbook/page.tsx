@@ -34,8 +34,8 @@ export default async function GuestbookPage() {
             </form>
         </div>
     ) : (
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <p>Sign in to leave a message</p>
+        <div className="space-y-3">
+            <p className="sm:hidden">Sign in to leave a message</p>
             <SignInButtons />
         </div>
     );
