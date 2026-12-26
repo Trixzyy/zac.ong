@@ -33,18 +33,6 @@
     --color-yellow-500: #eab308;
     --color-red-500: #ef4444;
 
-    /* Writes a guestbook signature out again, from left to right. */
-    --animate-sign: sign 900ms cubic-bezier(0.45, 0, 0.3, 1);
-
-    @keyframes sign {
-        from {
-            clip-path: inset(0 100% 0 0);
-        }
-        to {
-            clip-path: inset(0);
-        }
-    }
-
     /* Placeholders stay invisible for a moment, so a quick load doesn't flash them. */
     --animate-appear-late: appear 300ms 400ms ease-out backwards;
 
