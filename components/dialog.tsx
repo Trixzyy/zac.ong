@@ -55,7 +55,8 @@ export function Dialog({
 
     return (
         <HeadlessTransition appear as={Fragment} show={open} {...props}>
-            <HeadlessDialog onClose={onClose}>
+            {/* Above the fixed footer, which would otherwise cover the buttons on a phone. */}
+            <HeadlessDialog onClose={onClose} className="relative z-1001">
                 <HeadlessTransitionChild
                     as={Fragment}
                     enter="ease-out duration-200"
