@@ -9,7 +9,7 @@ import type { Album } from "@/lib/music/listenbrainz";
 import type { Period } from "@/lib/music/periods";
 
 const LIMIT = 5;
-const GRID = "grid grid-cols-2 gap-px overflow-hidden rounded-md md:grid-cols-4 md:grid-rows-2";
+const GRID = "grid grid-cols-2 overflow-hidden rounded-md md:grid-cols-4 md:grid-rows-2";
 const FEATURED = "col-span-2 md:row-span-2";
 
 const plays = (count: number) => `${count.toLocaleString("en-GB")} ${count === 1 ? "play" : "plays"}`;
@@ -53,7 +53,11 @@ export async function TopAlbums({ period }: { period: Period }) {
     return (
         <Stagger className={GRID}>
             {albums.map((album, index) => (
-                <StaggerItem key={`${album.name}-${album.artist}`} className={index === 0 ? FEATURED : undefined}>
+                <StaggerItem
+                    clipped
+                    key={`${album.name}-${album.artist}`}
+                    className={index === 0 ? FEATURED : undefined}
+                >
                     <AlbumTile album={album} featured={index === 0} />
                 </StaggerItem>
             ))}

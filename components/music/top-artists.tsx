@@ -24,7 +24,7 @@ export async function TopArtists({ period }: { period: Period }) {
         <Stagger>
             <StaggerList>
                 {artists.map((artist, index) => (
-                    <StaggerItem as="li" key={artist.name} className={ROW}>
+                    <StaggerItem as="li" clipped key={artist.name} className={ROW}>
                         <span aria-hidden className="w-4 text-sm text-grey-500 tabular-nums dark:text-grey-300">
                             {index + 1}
                         </span>

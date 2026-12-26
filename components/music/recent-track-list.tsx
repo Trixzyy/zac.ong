@@ -18,6 +18,7 @@ export function RecentTrackList({ initial }: { initial: Track[] }) {
                     return (
                         <StaggerItem
                             as="li"
+                            clipped
                             key={`${track.playedAt}-${track.name}`}
                             className="border-b border-grey-200 last:border-b-0 dark:border-grey-800"
                         >
