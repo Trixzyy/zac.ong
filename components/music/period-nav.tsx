@@ -1,25 +1,48 @@
+"use client";
+
+import { motion } from "motion/react";
 import Link from "next/link";
+import { useState } from "react";
 
 import { cn } from "@/lib/cn";
+import { spring } from "@/lib/motion";
 import { PERIODS, type Period, periodHref } from "@/lib/music/periods";
 
 /** Plain links, so a period can be shared, bookmarked and reached with the keyboard. */
 export function PeriodNav({ current }: { current: Period }) {
+    // The highlight moves on the tap, without waiting for the server's answer.
+    const [selected, setSelected] = useState(current);
+    const [shown, setShown] = useState(current);
+    if (shown !== current) {
+        setShown(current);
+        setSelected(current);
+    }
+
     return (
         <nav aria-label="Time period">
-            <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {/* Isolated so the highlight slides behind every label. */}
+            <ul className="isolate -mx-3 flex flex-wrap gap-y-1 text-sm">
                 {(Object.keys(PERIODS) as Period[]).map((period) => (
-                    <li key={period}>
+                    <li key={period} className="relative">
+                        {period === selected && (
+                            <motion.span
+                                aria-hidden
+                                layoutId="period"
+                                transition={spring}
+                                style={{ borderRadius: 9999 }}
+                                className="absolute inset-0 -z-10 bg-grey-100 dark:bg-grey-800"
+                            />
+                        )}
                         <Link
                             href={periodHref(period)}
                             scroll={false}
                             prefetch={false}
+                            onNavigate={() => setSelected(period)}
                             aria-current={period === current ? "page" : undefined}
                             className={cn(
-                                "decoration-1 underline-offset-4 transition-colors duration-300",
-                                period === current
-                                    ? "underline"
-                                    : "text-grey-500 hover:text-grey-800 dark:text-grey-300 dark:hover:text-grey-100",
+                                "block px-3 py-1 transition-colors duration-300",
+                                period !== selected &&
+                                    "text-grey-500 hover:text-grey-800 dark:text-grey-300 dark:hover:text-grey-100",
                             )}
                         >
                             {PERIODS[period]}
