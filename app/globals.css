@@ -55,6 +55,13 @@
     }
 }
 
+/* The cross-fade between light and dark. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 450ms;
+    animation-timing-function: ease-in-out;
+}
+
 :root {
     /* The same spring as `spring` in lib/motion.ts, for CSS transitions. */
     --spring: 620ms
