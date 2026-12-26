@@ -1,21 +1,18 @@
 import "server-only";
 
-import { timingSafeEqual } from "node:crypto";
 import { Discord, generateState, GitHub } from "arctic";
-import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { getDb } from "@/lib/db";
 import { requireEnv } from "@/lib/env";
 import { fetchJson } from "@/lib/http";
+import { withTimeout } from "@/lib/with-timeout";
 
 import type { LoginError } from "./login-errors";
+import { consumeState, rememberState } from "./oauth-state";
 import { startSession } from "./session";
 import { EmailInUseError, type OAuthProfile, resolveDiscordUser, resolveGitHubUser } from "./users";
-
-const STATE_LIFETIME_SECONDS = 60 * 10;
-const TOKEN_TIMEOUT_MS = 8_000;
 
 const discordClient = () =>
     new Discord(
@@ -78,46 +75,20 @@ const providers = {
 
 export type Provider = keyof typeof providers;
 
-const stateCookie = (provider: Provider) => `${provider}_oauth_state`;
-
-function sameState(received: string | null, stored: string | undefined): boolean {
-    if (!received || !stored) return false;
-    const a = Buffer.from(received);
-    const b = Buffer.from(stored);
-    return a.length === b.length && timingSafeEqual(a, b);
-}
-
-function withTimeout<T>(promise: Promise<T>): Promise<T> {
-    return Promise.race([
-        promise,
-        new Promise<never>((_, reject) =>
-            setTimeout(() => reject(new Error("Token exchange timed out")), TOKEN_TIMEOUT_MS),
-        ),
-    ]);
-}
-
 export async function beginSignIn(provider: Provider): Promise<never> {
     const state = generateState();
     const url = providers[provider].authorizationUrl(state);
 
-    (await cookies()).set(stateCookie(provider), state, {
-        httpOnly: true,
-        maxAge: STATE_LIFETIME_SECONDS,
-        path: "/",
-        sameSite: "lax",
-        secure: process.env.NODE_ENV === "production",
-    });
+    await rememberState(provider, state);
     redirect(url.toString());
 }
 
 export async function completeSignIn(provider: Provider, request: Request): Promise<never> {
     const { searchParams } = new URL(request.url);
-    const store = await cookies();
-    const stored = store.get(stateCookie(provider))?.value;
-    store.delete(stateCookie(provider));
+    const validState = await consumeState(provider, searchParams.get("state"));
 
     const code = searchParams.get("code");
-    if (!code || !sameState(searchParams.get("state"), stored)) {
+    if (!code || !validState) {
         const cancelled = searchParams.get("error") === "access_denied";
         redirect(cancelled ? "/guestbook" : loginErrorPath("expired"));
     }

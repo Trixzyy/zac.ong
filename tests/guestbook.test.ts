@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createEntry, deleteEntry, isAdmin, listEntries } from "@/lib/guestbook/entries";
+import { isAdmin } from "@/lib/auth/admin";
+import { createEntry, deleteEntry, listEntries } from "@/lib/guestbook/entries";
 import { decodeSignature, entrySchema } from "@/lib/guestbook/schema";
 import { withinRateLimit } from "@/lib/rate-limit";
 

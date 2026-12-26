@@ -3,6 +3,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { Client } from "@libsql/client";
 
+import { isAdmin } from "@/lib/auth/admin";
 import type { SessionUser } from "@/lib/auth/session";
 
 import type { Cursor, EntryInput } from "./schema";
@@ -22,12 +23,6 @@ export interface GuestbookEntry {
 export interface EntryPage {
     entries: GuestbookEntry[];
     nextCursor: Cursor | null;
-}
-
-/** ADMIN_USER_IDS holds comma-separated Discord user ids. */
-export function isAdmin(user: SessionUser | null): boolean {
-    const ids = (process.env.ADMIN_USER_IDS ?? "").split(",").map((id) => id.trim());
-    return Boolean(user?.discordId && ids.includes(user.discordId));
 }
 
 export async function listEntries(db: Client, viewer: SessionUser | null, cursor?: Cursor): Promise<EntryPage> {
