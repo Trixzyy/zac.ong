@@ -3,7 +3,7 @@
 import { MotionConfig, motion } from "motion/react";
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-import { containerVariants, itemVariants } from "@/lib/motion";
+import { clippedItemVariants, containerVariants, itemVariants } from "@/lib/motion";
 
 /** Honours the visitor's reduced motion setting for every animation on the site. */
 export function MotionProvider({ children }: { children: ReactNode }) {
@@ -22,11 +22,15 @@ const elements = {
     section: motion.section,
 };
 
-type StaggerItemProps = ComponentPropsWithoutRef<typeof motion.div> & { as?: keyof typeof elements };
+type StaggerItemProps = ComponentPropsWithoutRef<typeof motion.div> & {
+    as?: keyof typeof elements;
+    /** For items that touch the one above, which would otherwise be covered while this one drops in. */
+    clipped?: boolean;
+};
 
-export function StaggerItem({ as = "div", ...props }: StaggerItemProps) {
+export function StaggerItem({ as = "div", clipped = false, ...props }: StaggerItemProps) {
     const Element = elements[as] as typeof motion.div;
-    return <Element variants={itemVariants} {...props} />;
+    return <Element variants={clipped ? clippedItemVariants : itemVariants} {...props} />;
 }
 
 export const StaggerList = (props: ComponentPropsWithoutRef<typeof motion.ul>) => (

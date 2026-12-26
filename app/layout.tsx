@@ -66,7 +66,13 @@ export default function RootLayout({ children }: RootLayoutProps) {
             className={`${kaisei.variable} ${newsreader.variable} ${newsreaderRegular.variable} ${GeistSans.variable} ${GeistMono.variable}`}
         >
             <body className="antialiased bg-grey-50 dark:bg-grey-950 text-grey-800 dark:text-grey-100">
-                <ThemeProvider attribute="class" defaultTheme="dark" enableSystem enableColorScheme={false}>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="dark"
+                    enableSystem
+                    enableColorScheme={false}
+                    disableTransitionOnChange
+                >
                     <main className="max-w-[712px] mx-auto md:py-10 px-4 min-h-[calc(100vh-50px)] mb-10 pb-20">
                         <Navbar />
 

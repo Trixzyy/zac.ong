@@ -3,14 +3,14 @@ import { DiscordIcon } from "@/components/ui/DiscordIcon";
 import { GitHubIcon } from "@/components/ui/GitHubIcon";
 
 export const SignInButtons = () => (
-    <div className="flex flex-col gap-3 sm:shrink-0 sm:flex-row">
-        <Button href="/login/discord" className="whitespace-nowrap">
+    <div className="flex gap-3 max-sm:*:grow">
+        <Button href="/login/discord">
             <DiscordIcon />
-            Sign in with Discord
+            <span className="sr-only">Sign in with </span>Discord
         </Button>
-        <Button href="/login/github" className="whitespace-nowrap">
+        <Button href="/login/github">
             <GitHubIcon />
-            Sign in with GitHub
+            <span className="sr-only">Sign in with </span>GitHub
         </Button>
     </div>
 );
