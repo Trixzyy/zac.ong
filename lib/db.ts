@@ -1,47 +1,20 @@
-import { createClient } from "@libsql/client";
+import "server-only";
 
-// Log database connection details at startup
-const logDbConnection = (url: string) => {
-  console.log(`[Database] Connected to Turso database at ${url}`);
-};
+import { type Client, createClient } from "@libsql/client";
 
-// Get environment variables
-const dbUrl = process.env.TURSO_DATABASE_URL;
-const dbToken = process.env.TURSO_AUTH_TOKEN;
+import { requireEnv } from "@/lib/env";
 
-// Validate configuration
-if (!dbUrl) {
-  throw new Error("TURSO_DATABASE_URL environment variable is required");
-}
-// Keep token check for security
-if (!dbToken) {
-  console.warn("[Database] TURSO_AUTH_TOKEN is missing. Database operations might fail.");
-}
+const TIMEOUT_MS = 8_000;
 
-// Log connection
-logDbConnection(dbUrl);
+let client: Client | undefined;
 
-// Create database client
-export const db = createClient({
-  url: dbUrl,
-  authToken: dbToken,
-  fetch: globalThis.fetch, // Explicitly use global fetch for better compatibility
-  syncUrl: undefined, // Ensure sync is disabled
-  syncInterval: 0, // Ensure sync is disabled
-});
-
-// Original Turso client configuration (commented out)
-// export const db = createClient({
-//     url: process.env.TURSO_DATABASE_URL!,
-//     authToken: process.env.TURSO_AUTH_TOKEN!,
-// });
-
-export interface DatabaseUser {
-    id: string;
-    username: string;
-    github_id: number | null;
-    discord_id: string | null;
-    provider: string;
-    name?: string;
-    email: string;
+/** Connects on first use, so pages that never touch the database do not need its credentials. */
+export function getDb(): Client {
+    client ??= createClient({
+        url: requireEnv("TURSO_DATABASE_URL"),
+        authToken: process.env.TURSO_AUTH_TOKEN,
+        fetch: (input: RequestInfo | URL, init?: RequestInit) =>
+            fetch(input, { ...init, cache: "no-store", signal: AbortSignal.timeout(TIMEOUT_MS) }),
+    });
+    return client;
 }

@@ -1,43 +1,27 @@
-import { Post, allPosts } from "@/.contentlayer/generated";
 import Link from "next/link";
-import { MotionDiv, MotionHeader } from "@/components/motion";
+import { Stagger, StaggerItem } from "@/components/motion";
 import SocialLinks from "@/components/ui/ExternalLink";
 import DiscordProfile from "@/components/ui/DiscordProfile";
 
-const containerVariants = {
-    hidden: {},
-    visible: {
-        transition: {
-            staggerChildren: 0.1,
-        },
-    },
-};
-
-const childVariants = {
-    hidden: { opacity: 0, y: -20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-};
-
 const socialLinks = [
-    { href: 'https://github.com/Trixzyy', name: 'github', icon: '/socials/github.png' },
-    { href: 'https://x.com/trixzydev', name: 'x', icon: '/socials/x.png' },
-    { href: 'https://discord.com/users/992171799536218142', name: 'discord', icon: '/socials/discord.png' },
-]
+    { href: "https://github.com/Trixzyy", name: "github", icon: "/socials/github.png" },
+    { href: "https://x.com/trixzydev", name: "x", icon: "/socials/x.png" },
+    { href: "https://discord.com/users/992171799536218142", name: "discord", icon: "/socials/discord.png" },
+];
 
 export default function Home() {
     return (
-        <MotionDiv initial="hidden" animate="visible" variants={containerVariants}>
-            <MotionHeader variants={childVariants}>
+        <Stagger>
+            <StaggerItem as="header">
                 <DiscordProfile />
-            </MotionHeader>
+            </StaggerItem>
 
-            <MotionDiv variants={childVariants} className=" dark:text-grey-100 text-grey-800 mt-10 space-y-5">
-                <p>
-                    I’m a Computer Science student building scalable web systems.
-                </p>
+            <StaggerItem className=" dark:text-grey-100 text-grey-800 mt-10 space-y-5">
+                <p>I’m a Computer Science student building scalable web systems.</p>
 
                 <p>
-                    I design APIs and data-driven applications. I’m interested in how software behaves in production, thinking about how it scales, fails, and recovers.
+                    I design APIs and data-driven applications. I’m interested in how software behaves in production,
+                    thinking about how it scales, fails, and recovers.
                 </p>
 
                 <p>
@@ -51,8 +35,8 @@ export default function Home() {
                     </Link>{" "}
                     page.
                 </p>
-            </MotionDiv>
-            <MotionDiv variants={childVariants}>
+            </StaggerItem>
+            <StaggerItem>
                 <svg
                     aria-hidden="true"
                     width="80"
@@ -68,7 +52,7 @@ export default function Home() {
                 </svg>
 
                 <SocialLinks links={socialLinks} />
-            </MotionDiv>
-        </MotionDiv>
+            </StaggerItem>
+        </Stagger>
     );
 }

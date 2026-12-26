@@ -1,27 +1,34 @@
-import { allPosts } from "@/.contentlayer/generated";
 import Link from "next/link";
-import React from "react";
+
+import { PostList } from "@/components/blog/post-list";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { PageHeader } from "@/components/page-header";
+import { getPosts, summarise } from "@/lib/content";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata({
+    title: "Archive",
+    description: "Older posts, kept for the record.",
+});
 
 export default function ArchivePage() {
-    const archivedPosts = allPosts.filter((post) => post.archived);
+    const posts = getPosts().filter((post) => post.archived);
 
     return (
-        <div>
-            <h1 className="text-2xl flex gap-2 items-center my-6 cursor-pointer">Archived Posts</h1>
-            {archivedPosts.length > 0 ? (
-                archivedPosts.map((post) => (
-                    <article key={post._id} className="mb-8">
-                        <Link href={post.slug} className="flex justify-between items-start">
-                            <h2 className="text-lg hover:underline decoration-grey-100 hover:decoration-1 mb-1">
-                                {post.title}
-                            </h2>
-                        </Link>
-                        {post.description && <p className="text-sm text-grey-400">{post.description}</p>}
-                    </article>
-                ))
+        <Stagger>
+            <PageHeader title="Archive">Older posts, kept for the record.</PageHeader>
+            {posts.length > 0 ? (
+                <PostList posts={posts.map(summarise)} />
             ) : (
-                <p>No archived posts found.</p>
+                <StaggerItem className="mt-10">
+                    <p>There are no archived posts.</p>
+                </StaggerItem>
             )}
-        </div>
+            <StaggerItem className="mt-10">
+                <Link href="/blog" className="inline-link">
+                    Back to the blog
+                </Link>
+            </StaggerItem>
+        </Stagger>
     );
 }

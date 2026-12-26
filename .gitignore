@@ -26,6 +26,7 @@ yarn-error.log*
 
 # local env files
 .env*.local
+!.env.local.example
 
 # vercel
 .vercel
@@ -33,18 +34,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
-.contentlayer
 features
 .env
 
 # database
 *.db
+*.db-*
 local.db
 backups/
 
-# build files
-bun.lockb
-
 # cache files
 .cache/
-.env.local.example
+

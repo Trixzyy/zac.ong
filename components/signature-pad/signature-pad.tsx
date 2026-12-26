@@ -1,21 +1,25 @@
 "use client";
 
 import type { HTMLAttributes, MouseEvent, PointerEvent, TouchEvent } from "react";
-import { useEffect, useMemo, useRef, useState } from "react";
-import type { ClassValue } from "clsx";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
+import { useEffect, useRef, useState } from "react";
 import type { StrokeOptions } from "perfect-freehand";
 import { getStroke } from "perfect-freehand";
-import { unsafe_useEffectOnce } from "@/lib/hooks/use-effect-once";
+import { cn } from "@/lib/cn";
 import { getSvgPathFromStroke } from "./helper";
 import { Point } from "./point";
 
-export function cn(...inputs: ClassValue[]) {
-    return twMerge(clsx(inputs));
-}
-
 const DPI = 2;
+const STROKE_SIZE = 10;
+
+const perfectFreehandOptions: StrokeOptions = {
+    size: STROKE_SIZE,
+    thinning: 0.25,
+    streamline: 0.5,
+    smoothing: 0.5,
+    end: {
+        taper: STROKE_SIZE * 2,
+    },
+};
 
 export type SignaturePadProps = Omit<HTMLAttributes<HTMLCanvasElement>, "onChange"> & {
     onChange?: (_signatureDataUrl: string | null) => void;
@@ -26,31 +30,15 @@ export type SignaturePadProps = Omit<HTMLAttributes<HTMLCanvasElement>, "onChang
 export const SignaturePad = ({
     className,
     containerClassName,
-    defaultValue,
     onChange,
     disabled = false,
     ...props
 }: SignaturePadProps) => {
     const $el = useRef<HTMLCanvasElement>(null);
-    const $imageData = useRef<ImageData | null>(null);
 
     const [isPressed, setIsPressed] = useState(false);
     const [lines, setLines] = useState<Point[][]>([]);
     const [currentLine, setCurrentLine] = useState<Point[]>([]);
-
-    const perfectFreehandOptions = useMemo(() => {
-        const size = $el.current ? Math.min($el.current.height, $el.current.width) * 0.03 : 10;
-
-        return {
-            size,
-            thinning: 0.25,
-            streamline: 0.5,
-            smoothing: 0.5,
-            end: {
-                taper: size * 2,
-            },
-        } satisfies StrokeOptions;
-    }, []);
 
     const onMouseDown = (event: MouseEvent | PointerEvent | TouchEvent) => {
         if (event.cancelable) {
@@ -94,7 +82,7 @@ export const SignaturePad = ({
                     });
 
                     const pathData = new Path2D(
-                        getSvgPathFromStroke(getStroke([...currentLine, point], perfectFreehandOptions))
+                        getSvgPathFromStroke(getStroke([...currentLine, point], perfectFreehandOptions)),
                     );
                     ctx.fill(pathData);
                 }
@@ -163,7 +151,6 @@ export const SignaturePad = ({
             const ctx = $el.current.getContext("2d");
 
             ctx?.clearRect(0, 0, $el.current.width, $el.current.height);
-            $imageData.current = null;
         }
 
         onChange?.(null);
@@ -186,10 +173,6 @@ export const SignaturePad = ({
             const { width, height } = $el.current;
             ctx?.clearRect(0, 0, width, height);
 
-            if (typeof defaultValue === "string" && $imageData.current) {
-                ctx?.putImageData($imageData.current, 0, 0);
-            }
-
             newLines.forEach((line) => {
                 const pathData = new Path2D(getSvgPathFromStroke(getStroke(line, perfectFreehandOptions)));
                 ctx?.fill(pathData);
@@ -205,26 +188,6 @@ export const SignaturePad = ({
             $el.current.height = $el.current.clientHeight * DPI;
         }
     }, []);
-
-    unsafe_useEffectOnce(() => {
-        if ($el.current && typeof defaultValue === "string") {
-            const ctx = $el.current.getContext("2d");
-
-            const { width, height } = $el.current;
-
-            const img = new Image();
-
-            img.onload = () => {
-                ctx?.drawImage(img, 0, 0, Math.min(width, img.width), Math.min(height, img.height));
-
-                const defaultImageData = ctx?.getImageData(0, 0, width, height) || null;
-
-                $imageData.current = defaultImageData;
-            };
-
-            img.src = defaultValue;
-        }
-    });
 
     return (
         <div
@@ -247,7 +210,7 @@ export const SignaturePad = ({
             <div className="absolute bottom-4 right-4 flex gap-2">
                 <button
                     type="button"
-                    className="focus-visible:ring-ring ring-offset-background text-muted-foreground/60 hover:text-muted-foreground rounded-full p-0 text-xs focus-visible:outline-none focus-visible:ring-2"
+                    className="focus-visible:ring-ring ring-offset-background text-muted-foreground/60 hover:text-muted-foreground rounded-full p-0 text-xs focus-visible:outline-hidden focus-visible:ring-2"
                     onClick={() => onClearClick()}
                 >
                     Clear Signature
@@ -259,7 +222,7 @@ export const SignaturePad = ({
                     <button
                         type="button"
                         title="undo"
-                        className="focus-visible:ring-ring ring-offset-background text-muted-foreground/60 hover:text-muted-foreground rounded-full p-0 text-xs focus-visible:outline-none focus-visible:ring-2"
+                        className="focus-visible:ring-ring ring-offset-background text-muted-foreground/60 hover:text-muted-foreground rounded-full p-0 text-xs focus-visible:outline-hidden focus-visible:ring-2"
                         onClick={() => onUndoClick()}
                     >
                         Undo

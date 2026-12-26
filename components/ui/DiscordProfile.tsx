@@ -1,30 +1,27 @@
-'use client'
+"use client";
 
-import { useDiscordStatus } from '@/lib/hooks/use-discord-status'
-import { useState, useEffect } from 'react'
-import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
+import { useDiscordStatus } from "@/lib/hooks/use-discord-status";
+import Image from "next/image";
+import { motion, AnimatePresence } from "motion/react";
 
 export default function DiscordProfile() {
-    const { avatar, discordStatus, customStatus } = useDiscordStatus()
-    const [isLoaded, setIsLoaded] = useState(false)
-
-    useEffect(() => {
-        if (discordStatus) {
-            setIsLoaded(true)
-        }
-    }, [discordStatus])
+    const { avatar, discordStatus, customStatus } = useDiscordStatus();
+    const isLoaded = discordStatus !== null;
 
     const getStatusColor = (status: string | undefined) => {
         switch (status) {
-            case 'online': return 'bg-green-500'
-            case 'idle': return 'bg-yellow-500'
-            case 'dnd': return 'bg-red-500'
-            default: return 'bg-gray-500'
+            case "online":
+                return "bg-green-500";
+            case "idle":
+                return "bg-yellow-500";
+            case "dnd":
+                return "bg-red-500";
+            default:
+                return "bg-gray-500";
         }
-    }
+    };
 
-    const statusColor = getStatusColor(discordStatus?.discord_status)
+    const statusColor = getStatusColor(discordStatus?.discord_status);
 
     const renderAvatar = () => (
         <div className="relative w-16 h-16">
@@ -32,30 +29,37 @@ export default function DiscordProfile() {
                 <Image
                     src={avatar}
                     alt="Discord avatar"
-                    layout="fill"
+                    fill
+                    sizes="64px"
                     className="rounded-md object-cover"
-                    onError={(e) => { e.currentTarget.src = '/static/avatar.png'; }}
+                    onError={(e) => {
+                        e.currentTarget.src = "/static/avatar.png";
+                    }}
                 />
             ) : (
                 <Image
                     src="/static/avatar.png"
                     alt="Fallback avatar"
-                    layout="fill"
+                    fill
+                    sizes="64px"
                     className="rounded-md object-cover"
                 />
             )}
             <div className="absolute -bottom-1 -right-1 w-4 h-4 flex items-center justify-center">
-                {discordStatus?.discord_status !== 'offline' && (
-                    <span className={`absolute inline-flex w-3 h-3 rounded-full ${statusColor} opacity-75 animate-ping`} style={{ animationDuration: '2s' }} />
+                {discordStatus?.discord_status !== "offline" && (
+                    <span
+                        className={`absolute inline-flex w-3 h-3 rounded-full ${statusColor} opacity-75 animate-ping`}
+                        style={{ animationDuration: "2s" }}
+                    />
                 )}
                 <span className={`relative inline-flex rounded-full ${statusColor} w-3 h-3`} />
             </div>
         </div>
-    )
+    );
 
-    const renderEmoji = (emoji: { name: string; id?: string; animated?: boolean; type?: 'custom' | 'unicode' }) => {
-        if (!emoji.type || emoji.type === 'custom') {
-            const extension = emoji.animated ? 'gif' : 'png'
+    const renderEmoji = (emoji: { name: string; id?: string; animated?: boolean; type?: "custom" | "unicode" }) => {
+        if (!emoji.type || emoji.type === "custom") {
+            const extension = emoji.animated ? "gif" : "png";
             return (
                 <Image
                     src={`https://cdn.discordapp.com/emojis/${emoji.id}.${extension}`}
@@ -64,11 +68,11 @@ export default function DiscordProfile() {
                     height={16}
                     className="w-4 h-4 mr-1"
                 />
-            )
+            );
         } else {
-            return <span className="mr-1">{emoji.name}</span>
+            return <span className="mr-1">{emoji.name}</span>;
         }
-    }
+    };
 
     const renderStatus = () => {
         if (!isLoaded) {
@@ -76,7 +80,7 @@ export default function DiscordProfile() {
                 <div className="flex items-center space-x-2">
                     <span className="text-sm text-gray-600 dark:text-gray-400 animate-pulse">Loading...</span>
                 </div>
-            )
+            );
         }
 
         return (
@@ -88,7 +92,7 @@ export default function DiscordProfile() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 10 }}
                         transition={{ duration: 0.2 }}
-                        className="flex items-center space-x-1"
+                        className="flex items-center gap-1"
                     >
                         {customStatus.emoji && renderEmoji(customStatus.emoji)}
                         <span className="text-sm text-gray-600 dark:text-gray-400">{customStatus.state}</span>
@@ -102,20 +106,20 @@ export default function DiscordProfile() {
                         transition={{ duration: 0.2 }}
                         className="text-sm text-gray-600 dark:text-gray-400 capitalize"
                     >
-                        {discordStatus?.discord_status || 'Offline'}
+                        {discordStatus?.discord_status || "Offline"}
                     </motion.p>
                 )}
             </AnimatePresence>
-        )
-    }
+        );
+    };
 
     return (
         <div className="flex items-center space-x-5">
             {renderAvatar()}
             <div>
-                <h1 className="font-medium text-2xl tracking-tight">Hi I'm Zac</h1>
+                <h1 className="font-medium text-2xl tracking-tight">Hi I&apos;m Zac</h1>
                 {renderStatus()}
             </div>
         </div>
-    )
+    );
 }
